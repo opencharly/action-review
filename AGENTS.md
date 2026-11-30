@@ -76,7 +76,7 @@ skill projected) is recorded against `opencharly/opencharly#291`.
   Edit a source, never the artifact; `--check` fails on any drift and ci.yml runs it on every
   PR, so a hand edit cannot ship a prompt the sources do not produce.
 - What the gate ENFORCES today is still the `AI_REVIEW_PROMPT` org variable, and its text is one
-  revision BEHIND this file (41,059 bytes committed vs 39,234 live: the live R11 is the short
+  revision BEHIND this file (41,055 bytes here vs 39,234 live: the live R11 is the short
   form). Do not describe the two as equal. The promotion is its own change in `opencharly/.github`.
 - The org variable is retired, not mirrored: no copy of the prompt is kept in step by
   discipline any more (the two-rulebooks defect of `opencharly/.github#126`,
