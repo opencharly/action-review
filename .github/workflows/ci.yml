@@ -63,9 +63,19 @@ jobs:
             echo "::error::charly.yml still declares a retired review-path knob (opencharly/.github#126)"
             exit 1
           fi
-          # The rulebook in force is the org variable AI_REVIEW_PROMPT, forwarded by
-          # BOTH gates; charly.yml carries the committed default for the same knob.
-          grep -q '^[[:space:]]*AI_REVIEW_PROMPT: |' charly.yml && echo PROMPT_OK
+          # The rulebook in force lives in rulebook/rulebook.md, generated from its sources
+          # (the step below asserts it is the artifact of those sources). charly.yml carries
+          # no copy of the prompt any more, so there is nothing to keep in step here.
+          test -s rulebook/rulebook.md && echo RULEBOOK_OK
+      # THE RULEBOOK IS A GENERATED ARTIFACT (opencharly/opencharly#1376). Its sources are
+      # `rulebook/sources.txt` in force order; `--check` fails when the committed file is not
+      # their output, so a hand edit cannot ship a prompt the sources do not produce, and
+      # `--self-test` proves the checker can fail (duplicate id, missing id, empty source).
+      - name: the rulebook is the generated artifact of its sources
+        run: |
+          node scripts/gen-rulebook.mjs --self-test
+          node scripts/gen-rulebook.mjs --check
+
       - name: workflow lint (actionlint)
         uses: docker://rhysd/actionlint:latest
         with:

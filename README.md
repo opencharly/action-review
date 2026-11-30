@@ -11,9 +11,9 @@ the [plugin-review](https://github.com/opencharly/plugin-review) plugin only.
   definition ships in `charly.yml`.
 - **Everything configured in `charly.yml`** (env/secret contract, defaults, image);
   secrets only ever exist as GitHub secrets → env vars on the runner.
-- **One rulebook, two checks**: the workflow forwards the live org variable
-  `AI_REVIEW_PROMPT` and runs the org-pinned engine, so this repo's check and the
-  org-wide required gate review with the same rulebook. There is no plan file and no
+- **One rulebook, two checks**: the rulebook is `rulebook/rulebook.md`, generated from
+  the ordered sources in `rulebook/sources.txt` and gated by `--check`, so this repo's
+  check and the org-wide required gate review with the same rulebook. There is no plan file and no
   prompt file — retuning a review is a variable change, never a workflow edit.
 
 See `docs/action-review.md` for the env/secret table, deploy, and cutover notes.
