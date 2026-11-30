@@ -78,9 +78,10 @@ skill projected) is recorded against `opencharly/opencharly#291`.
 - What the gate ENFORCES today is still the `AI_REVIEW_PROMPT` org variable, and its text is one
   revision BEHIND this file (41,055 bytes here vs 39,234 live: the live R11 is the short
   form). Do not describe the two as equal. The promotion is its own change in `opencharly/.github`.
-- The org variable is retired, not mirrored: no copy of the prompt is kept in step by
-  discipline any more (the two-rulebooks defect of `opencharly/.github#126`,
-  opencharly/opencharly#1376).
+- The committed COPY of the org variable is retired, not mirrored: no copy of the prompt is
+  kept in step by discipline any more (the two-rulebooks defect of `opencharly/.github#126`,
+  opencharly/opencharly#1376). The variable itself is NOT retired: both gates forward it
+  until the promotion leg lands, and `rulebook/rulebook.md` is the canonical IN-TREE artifact.
 
 ## Landing
 

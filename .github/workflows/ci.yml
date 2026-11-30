@@ -63,7 +63,8 @@ jobs:
             echo "::error::charly.yml still declares a retired review-path knob (opencharly/.github#126)"
             exit 1
           fi
-          # The rulebook in force lives in rulebook/rulebook.md, generated from its sources
+          # The canonical IN-TREE rulebook is rulebook/rulebook.md, generated from its sources.
+          # The gate still forwards the AI_REVIEW_PROMPT variable until the promotion leg lands.
           # (the step below asserts it is the artifact of those sources). charly.yml carries
           # no copy of the prompt any more, so there is nothing to keep in step here.
           test -s rulebook/rulebook.md && echo RULEBOOK_OK
