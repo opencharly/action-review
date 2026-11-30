@@ -14,7 +14,8 @@
 // Usage: node scripts/gen-rulebook.mjs [--check] [--self-test]
 // exit 0 clean · 1 finding
 
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -72,6 +73,11 @@ function readSources(root) {
     .filter((l) => l && !l.startsWith("#"));
 }
 
+/** True when a committed artifact is not the output of its sources. */
+export function drifted(committed, text) {
+  return committed !== text;
+}
+
 function selfTest() {
   const ok = "R0 — a rule.\n";
   const cases = [
@@ -98,6 +104,39 @@ function selfTest() {
   } else {
     console.log("  PASS  self-test accepts a clean rulebook");
   }
+  // The ASSEMBLE guards, exercised for real: a temp root whose source list names a file that is
+  // missing, and one that names an empty file. Without these the `missing source` / `empty source`
+  // throws had no shipped test that fails when they are removed.
+  const tmp = mkdtempSync(join(tmpdir(), "rulebook-selftest-"));
+  try {
+    writeFileSync(join(tmp, "empty.md"), "   \n");
+    for (const [name, srcs] of [
+      ["a missing source", ["missing.md"]],
+      ["an empty source", ["empty.md"]],
+    ]) {
+      let threw = false;
+      try {
+        assemble(tmp, srcs);
+      } catch {
+        threw = true;
+      }
+      if (!threw) {
+        console.error(`  FAIL  self-test did not catch ${name}`);
+        bad += 1;
+      } else {
+        console.log(`  PASS  self-test catches ${name}`);
+      }
+    }
+    // The DRIFT comparison, exercised both ways, so a `drifted()` that always returns false fails.
+    if (!(drifted("x\n", "x\n") === false && drifted("x\n", "y\n") === true)) {
+      console.error("  FAIL  self-test's drift comparison cannot discriminate");
+      bad += 1;
+    } else {
+      console.log("  PASS  self-test's drift comparison discriminates equal from different");
+    }
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
   return bad;
 }
 
@@ -119,7 +158,7 @@ if (argv.includes("--check")) {
     process.exit(1);
   }
   const committed = readFileSync(target, "utf8");
-  if (committed !== text) {
+  if (drifted(committed, text)) {
     console.error("  FAIL  rulebook/rulebook.md is NOT the output of rulebook/sources.txt — regenerate it");
     process.exit(1);
   }
