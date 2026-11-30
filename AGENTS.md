@@ -4,8 +4,8 @@ The GitHub Actions config for OpenCharly's AI PR-review gate, built on charly +
 the [plugin-review](https://github.com/opencharly/plugin-review) plugin only. The
 gate runs the welded `charly review` word on a standard GitHub runner by default
 (self-hosted opt-in via `vars.REVIEW_RUNNER_LABEL`), configured entirely from
-`charly.yml` — the review contract. The rulebook's ONE source is `rulebook/rulebook.md`, a
-  generated artifact of the sources listed in `rulebook/sources.txt`. It is NOT yet the rulebook
+`charly.yml` — the review contract. The rulebook's ONE in-tree reading is `rulebook/rulebook.md`,
+  generated from the ordered sources in `rulebook/sources.txt`. It is NOT yet the rulebook
   in force: both gates still forward the `AI_REVIEW_PROMPT` org variable, and that variable's text
   lags this file by one revision (it still carries the short R11). Reading this file instead is a
   separate promotion, producer-first.
