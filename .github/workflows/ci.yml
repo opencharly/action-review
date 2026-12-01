@@ -63,6 +63,14 @@ jobs:
             echo "::error::charly.yml still declares a retired review-path knob (opencharly/.github#126)"
             exit 1
           fi
+          # The per-repo review workflow is GONE (opencharly/opencharly#1382, R2): the
+          # org-required `charly/pr-validator` reviews every PR in this repo as it does in
+          # every other repo, so a second gate here would be a duplicate implementation of
+          # the same behaviour. A reappearing file would be that regression, so assert ABSENCE.
+          if [ -e .github/workflows/ai-review.yml ]; then
+            echo "::error::.github/workflows/ai-review.yml is retired (opencharly/opencharly#1382) but present — the org-required gate already reviews every PR"
+            exit 1
+          fi
           # The canonical IN-TREE rulebook is rulebook/rulebook.md, generated from its sources.
           # The gate still forwards the AI_REVIEW_PROMPT variable until the promotion leg lands.
           # (the step below asserts it is the artifact of those sources). charly.yml carries
