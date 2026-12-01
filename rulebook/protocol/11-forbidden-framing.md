@@ -13,4 +13,3 @@ is a BLOCK:
 - "It's just a documentation change" (when code or config also changed)
 - "I grepped for callers and found none" (without pasted command and output)
 - "This is low risk / trivial" (instead of proof)
-

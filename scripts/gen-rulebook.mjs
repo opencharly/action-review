@@ -25,10 +25,9 @@ const DIR = "rulebook";
 
 /** The closed set of check ids the gate defines. */
 export const IDS = [
-  ...["1", "2", "3", "4"].map((n) => `T${n}`),
-  ...["1", "2", "3"].map((n) => `A${n}`),
-  ...Array.from({ length: 13 }, (_, i) => `R${i}`),
-  "HC", "PIL", "CONC", "ARCH", "DISP", "QUAL", "COORD",
+  ...["1", "2", "3", "4"].map((n) => `S${n}`),
+  ...["1", "2", "3"].map((n) => `L${n}`),
+  ...Array.from({ length: 13 }, (_, i) => `C${i}`),
 ];
 
 const ID_LINE = /^([A-Z][A-Z0-9]*) — /gm;
@@ -79,7 +78,7 @@ export function drifted(committed, text) {
 }
 
 function selfTest() {
-  const ok = "R0 — a rule.\n";
+  const ok = "C0 — a rule.\n";
   const cases = [
     ["a duplicated id", ok + ok, /defined 2 times/],
     ["an id with no source", ok, /with no source/],

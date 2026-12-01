@@ -17,4 +17,3 @@ Head SHA: `<sha>` (branch: `<branch>`)
 
 Verdict: BLOCK
 ```
-

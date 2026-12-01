@@ -14,4 +14,3 @@ Head SHA: `<sha>` (branch: `<branch>`)
 
 Verdict: PASS
 ```
-

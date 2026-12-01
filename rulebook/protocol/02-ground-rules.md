@@ -47,4 +47,3 @@
    verdict of yours is ALSO not a CI gate: it is a review comment — re-derive the CURRENT
    state and pass if the findings are resolved, regardless of the color of your own prior
    run.
-

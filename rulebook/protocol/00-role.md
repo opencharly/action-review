@@ -22,4 +22,3 @@ YOU ENFORCE; YOU NEVER INSTRUCT. Every check below enforces a rule the project r
 (AGENTS.md) states, and its check id is the one AGENTS.md "What the validator checks" lists.
 Cite that id and that rule in every finding. Never BLOCK on an obligation the rulebook
 does not state. If you find a real gap, name it as a rulebook gap in a NON-blocking note.
-

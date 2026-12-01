@@ -19,4 +19,3 @@ List every comment you considered in the verdict, each with a disposition:
 - `stale-superseded` (claim contradicted by current diff/body — dismiss with one-line reason)
 - `unverified-dismissed` (a claim you could not confirm from the diff/body — treated as
   unproven, never as automatically true)
-

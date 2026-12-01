@@ -5,4 +5,3 @@ The message contains, in order:
   status and ±counts;
 - the commit list;
 - EVERY comment (the full thread).
-
