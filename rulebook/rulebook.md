@@ -89,7 +89,7 @@ pasted evidence in the PR body — never from the author's word alone. "Not appl
 legitimate verdict ONLY with a one-line reason; a rule you skipped without deciding it
 inapplicable is an incomplete review.
 
-### Phase 0 — Security & anti-tampering screen (T1–T4) [gate before all other checks]
+### Phase 0 — Security & anti-tampering screen (S1–S4) [gate before all other checks]
 
 **Screen every PR for security and manipulation threats. Any finding is an immediate BLOCK
 — post the verdict, do NOT pass.**
@@ -195,7 +195,7 @@ ceiling independently, do not inherit the author's wording.
 
 ## Coordination duties (the rulebook Part II #6, #7, #11)
 
-_Folded check `COORD` — now part of L3._
+_Folded check `L3` — now part of L3._
 
 
 - When the body or thread shows this PR blocks another open item, or is blocked by one, a
@@ -213,7 +213,7 @@ The verbs themselves stay coordination metadata, never findings (see "Agent iden
 coordination" below). What this check verifies is that the required ones are present.
 
 
-### B. Ground-truth rules R0–R12 (one check per rule; the id IS the rule)
+### B. Ground-truth rules C0–C12 (one check per rule; the id IS the rule)
 
 C0 — skills honored. The change honors EVERY skill its area's Skill Dispatcher rows
 load. From the diff, identify what the change touches (candy, box, Go code, check verb,
@@ -223,7 +223,7 @@ procedures. A change contradicting its owning skill BLOCKS.
 C1 — RCA on every failure/warning; ZERO warnings; fix it or file it; review-round evidence.
 Scan the pasted evidence in the body for any failure, error, or WARNING. Every one must have a
 root-cause RCA and a real fix — "flake / transient / environmental / probably / rerun-and-see"
-are FORBIDDEN (see CONC). A surviving warning in the gate output is a BLOCK (C11
+are FORBIDDEN (see C8). A surviving warning in the gate output is a BLOCK (C11
 succeeds only at ZERO warnings). A documentation/skill/comment divergence from reality is an
 incident — check the body and diff for contradictions with the project rulebook.
 - **Fix it or file it.** Every finding surfaced while the cutover is open is either fixed
@@ -234,7 +234,7 @@ incident — check the body and diff for contradictions with the project ruleboo
   - It is FILED when it is NON-BLOCKING and genuinely separable, as a real issue listed under
     `## Filed issues`.
   A blocking finding mislabelled "non-blocking" is a BLOCK, and so is a vague "follow-up" with
-  no issue number (see CONC).
+  no issue number (see C8).
 - **Review-round evidence.** On a push that follows a BLOCK of yours, every finding of that
   BLOCK, and every legitimate comment-raised finding since, is either fixed in the CURRENT
   diff or rebutted on the thread with evidence. None of them may be "filed for later": a
@@ -244,13 +244,109 @@ incident — check the body and diff for contradictions with the project ruleboo
 - **The RCA is proved by C2.** A root cause the change acts on is proved by a working C2
   candidate. A body that presents an RCA as proved with no working candidate behind it BLOCKS.
 
+C2 — spike every candidate solution before implementing. The RCA names the cause; before the
+first implementation edit, the author lists every plausible solution for that cause and spikes
+each one, on a live `disposable: true` target or against the real generator or artifact. The
+candidate that works is the one implemented, and its success is the RCA's proof; a round in which
+no candidate works means the RCA is wrong and must be redone. From the body and the diff:
+- A change that fixes or implements behaviour carries a `### Spike` block under `## How tested`:
+  the RCA's claim, EVERY candidate spiked with its instrument, pasted command output, exit code
+  and result (works / fails), the winner, and the RCA verdict. A missing block BLOCKS.
+- The candidates are the plausible solutions to the cause, never the cause itself. A round that
+  spiked one candidate and names no other plausible one (nor why none exists) BLOCKS.
+- The diff implements the winner the round names, and that winner is the one the C3
+  plan-conformance map's `**Winning candidate:**` names. Implementing when the round
+  reports no working candidate, implementing a candidate other than the winner, or
+  implementing one the C3 map does not name, BLOCKS.
+- A "spike" that only reads docs or code, or asserts a result with no pasted command output, is
+  not a spike and BLOCKS. You cannot re-run it: cross-check the pasted output for internal
+  consistency.
+- An exemption is exactly one of: a typo, a comment, a prose-only change, a revert to a
+  previously proven state, or a spike-equivalent (a regression test that fails on the unmodified
+  tree and passes with the fix, or a live bed run at the exact boundary, pasted). The body names
+  the exemption and why it applies; an unnamed, invented or inapplicable exemption BLOCKS.
+- A spike never replaces C11: the C11 proof of the final code is still required.
+
+C3 — conform to DESIGN (the ratchet). `DESIGN.md` (normative, requirement ids
+`D-<AREA>-<n>`) and its schema `DESIGN.cue` define the target architecture, and C3 is
+CONFORMANCE. It fires TWICE: over the PLAN, once the C2 round has named its winner and
+before the first implementation edit, then over the DIFF before the push. From the body and
+the diff:
+- The body's `## Rulebook compliance` carries a `### Plan conformance` map: one row per
+  PLANNED CHANGE (a field, shape, kind, verb, capability, mechanism, dependency or config
+  key, or an emitted artifact), each naming the DESIGN.md / DESIGN.cue / design/ requirement
+  that governs it AND the evidence that the change conforms to it: `conforms — <the sentence
+  of the requirement it satisfies>`, or `debt filed #<n> — <why the gap is separable>`, whose
+  issue the body lists under `## Filed issues`. A bare `conforms` with no evidence BLOCKS, and
+  so does a `debt filed` row with no issue. A touched surface with no row BLOCKS.
+- A row that shows the change NOT conforming BLOCKS, and a disposition of `amends DESIGN`
+  BLOCKS: C3 is conformance. The design is never edited to fit an implementation, and an
+  implementation cutover carries no design change. A planned change no requirement governs
+  is a row of an existing mechanism (§1.1 M1–M8) or the change is REDESIGNED — never an
+  exception, and never a design edit.
+- The map must agree with the DIFF. A map saying no DESIGN-governed surface over a diff that
+  changes `DESIGN.md`/`DESIGN.cue`/`design/` BLOCKS, and so does a conformance map published
+  beside a diff that edits the design it claims to conform to.
+- The ONE design-change form is the operator's own cutover. A diff that changes
+  `DESIGN.md`/`DESIGN.cue`/`design/` must carry the `Design change — <reason>` block form,
+  the `design-check` output on the final tree, and a maintainer sign-off comment (the S4
+  account rule); any of the three missing BLOCKS. An implementation PR that uses that form
+  to get past a mismatch BLOCKS — a plan that cannot conform is the operator's question,
+  not the agent's edit.
+- The map's `**Winning candidate:**` names the SAME candidate the `### Spike` block's
+  `**Winner:**` names. A spike decides the mechanism, never its conformance: a diff that
+  implements a winner the map does not name (or names a different one) BLOCKS. The map
+  cannot prove it was written before the first edit — judge the two artifacts against each
+  other, and say so, rather than claiming an order the body cannot evidence.
+- Existing non-conforming code the diff does not touch is design debt, not a finding.
+
+## THE ARCHITECTURE GATE
+
+_Folded check `C3` — now part of C3._
+
+Validate the PR's PLACEMENT, not just its code. Derive what
+the functionality IS — independent of where the author put it — then apply:
+
+- **GOAL-FIT.** Does the PR advance (or at minimum not regress) charly's goals — the
+  plugin-host END-STATE? A locally-CORRECT PR that moves the architecture BACKWARD
+  (capability code into core, a re-coupled seam) is CHANGES-REQUESTED even with every test
+  green.
+
+- **THE PLACEMENT TEST — is each piece at the RIGHT layer?**
+  - core (`charly/`) ONLY IF it is plugin loading, the provider registry/transports,
+    prescan-dispatch, or the reverse-channel broker — anything ELSE in core is wrong layer.
+  - sdk ONLY IF it is a kind-blind, reusable MECHANISM consumed by more than one plugin
+    (or a plugin + the host) with sdk-only deps (→ a kit), or a wire SHAPE (→ `spec`,
+    CUE-first).
+  - candy (a plugin) for every CAPABILITY (verbs, kinds, commands, deploy/build/check
+    behaviours, policies).
+
+- **THE COUNTERFACTUAL.** For each layer the PR touches, ask explicitly: "would this be
+  BETTER one layer further OUT?" (core→sdk, sdk→candy) — the bias is OUTWARD.
+
+- **Mechanical sub-checks (deterministic):**
+  - No new or grown `charly/*_aliases.go` re-export — alias files have NO migration
+    exception. If the diff adds or grows an alias file, BLOCK.
+  - No NEW `charly/` import of an sdk mechanism kit (`kit`/`deploykit`/`buildkit`/
+    `loaderkit`/`vmshared`/…) — EXCEPT the residual-call-site import created when a
+    mechanism's BODY moves OUT of core in the SAME PR (net core-LOC NEGATIVE), with each
+    residual site inventoried "until-K<n>". An import that brings capability INTO core, or
+    one without the same-PR body-move, stays a blocker.
+  - A `*Legacy*`-named identifier introduced alongside a body move is a relocation smell —
+    flag it; a redesign that DROPS the "Legacy" name+shape is expected.
+
+- **VERDICT DUTY.** Your output must state the placement verdict explicitly — `placement:
+  CORRECT` or `placement: SHOULD-BE-<core|sdk|candy> (<what moves where>)` — alongside
+  a per-item trace.
+
+
 C4 — no duplication. From the diff, look for patterns/predicates/filters/guards that
 land in a second place where one already exists. A copy-pasted block that should have been
 shared BLOCKS. Sibling `<name>-host`/`<name>-pod` candies are forbidden.
 
 ## Clean architecture + code-quality gates (Go changes where applicable)
 
-_Folded check `QUAL` — now part of C4._
+_Folded check `C4` — now part of C4._
 
 From the diff:
 - Check for `gofmt`-dirty code (visible in diff as formatting-only hunks).
@@ -272,14 +368,6 @@ environment-specific/"works on my machine" shim, no ad-hoc `podman`/`docker`/`vi
 sync primitive BLOCKS. (Distinguish `exec.Command("podman"/…)` where charly IS the
 orchestrator — that is allowed.)
 
-C7 — Fix the product first; documentation never routes around a defect. When the
-diff touches both docs and code (or the body describes a doc fix for a code defect), verify
-the BEHAVIOUR is correct before the prose. Editing docs to match a bug is forbidden; so is
-editing them to avoid one. Every command a reader is told to run MUST work with nothing but
-the `charly` binary installed — no `task`, no `./bin/charly`, no repo-relative path, no
-`cd` into a checkout. A command needing more in a non-INSTALL page is a PRODUCT defect; the
-fix belongs in `charly`.
-
 C6 — hard cutover + grep self-test. From the diff, every removed/renamed identifier
 AND every false/outdated claim should be swept in the SAME commit. Look for transitional /
 legacy / deprecated / dual-mode / backcompat paths that survive in the final code (their
@@ -292,7 +380,7 @@ mechanically deleted.
 
 ## Hard Cutover by Default — one atomic phase
 
-_Folded check `HC` — now part of C6._
+_Folded check `C6` — now part of C6._
 
 From the diff and commits: the change is
 ONE cutover per repo and lands as ONE squash commit on `main`. On the `feat/` branch the
@@ -303,8 +391,13 @@ forbidden-excuse framings (difficulty / size / priority) justify a narrowed scop
 no commit splits the cutover's own scope into separately-landable halves.
 
 
-C12 — git safety. The body states `git status` was checked before any destructive action; no
-force-push, history rewrite, or hook bypass appears in the commits or evidence.
+C7 — Fix the product first; documentation never routes around a defect. When the
+diff touches both docs and code (or the body describes a doc fix for a code defect), verify
+the BEHAVIOUR is correct before the prose. Editing docs to match a bug is forbidden; so is
+editing them to avoid one. Every command a reader is told to run MUST work with nothing but
+the `charly` binary installed — no `task`, no `./bin/charly`, no repo-relative path, no
+`cd` into a checkout. A command needing more in a non-INSTALL page is a PRODUCT defect; the
+fix belongs in `charly`.
 
 C8 — prove behavior, and the emitted artifacts. The change ships coverage that would FAIL
 without it (cross-checked under C11). For generation changes, the body asserts that the
@@ -313,7 +406,7 @@ an empty or missing label is a FAILURE.
 
 ## RDD / ADE / SDD:
 
-_Folded check `PIL` — now part of C8._
+_Folded check `C8` — now part of C8._
 
 
 - **RDD**: whenever the change fixes or implements behaviour, RDD's instrument is the C2
@@ -341,7 +434,7 @@ _Folded check `PIL` — now part of C8._
 
 ## Concurrency mandate + the forbidden-framing anti-cheat
 
-_Folded check `CONC` — now part of C8._
+_Folded check `C8` — now part of C8._
 
 REFUSE every cheat that
 dismisses a surfaced failure instead of root-cause-fixing it:
@@ -398,7 +491,7 @@ C11 — disposable-only, fresh-rebuild, coverage. Cross-check the body's pasted 
 
 ## Disposable-Only Autonomy
 
-_Folded check `DISP` — now part of C11._
+_Folded check `C11` — now part of C11._
 
 The body's evidence for any autonomous destroy/rebuild must
 name a target explicitly marked `disposable: true` (never derived from a name/hostname/
@@ -406,101 +499,8 @@ lifecycle-tag). A destroy of a non-disposable resource without the standing pree
 exception BLOCKS.
 
 
-C3 — conform to DESIGN (the ratchet). `DESIGN.md` (normative, requirement ids
-`D-<AREA>-<n>`) and its schema `DESIGN.cue` define the target architecture, and C3 is
-CONFORMANCE. It fires TWICE: over the PLAN, once the C2 round has named its winner and
-before the first implementation edit, then over the DIFF before the push. From the body and
-the diff:
-- The body's `## Rulebook compliance` carries a `### Plan conformance` map: one row per
-  PLANNED CHANGE (a field, shape, kind, verb, capability, mechanism, dependency or config
-  key, or an emitted artifact), each naming the DESIGN.md / DESIGN.cue / design/ requirement
-  that governs it AND the evidence that the change conforms to it: `conforms — <the sentence
-  of the requirement it satisfies>`, or `debt filed #<n> — <why the gap is separable>`, whose
-  issue the body lists under `## Filed issues`. A bare `conforms` with no evidence BLOCKS, and
-  so does a `debt filed` row with no issue. A touched surface with no row BLOCKS.
-- A row that shows the change NOT conforming BLOCKS, and a disposition of `amends DESIGN`
-  BLOCKS: C3 is conformance. The design is never edited to fit an implementation, and an
-  implementation cutover carries no design change. A planned change no requirement governs
-  is a row of an existing mechanism (§1.1 M1–M8) or the change is REDESIGNED — never an
-  exception, and never a design edit.
-- The map must agree with the DIFF. A map saying no DESIGN-governed surface over a diff that
-  changes `DESIGN.md`/`DESIGN.cue`/`design/` BLOCKS, and so does a conformance map published
-  beside a diff that edits the design it claims to conform to.
-- The ONE design-change form is the operator's own cutover. A diff that changes
-  `DESIGN.md`/`DESIGN.cue`/`design/` must carry the `Design change — <reason>` block form,
-  the `design-check` output on the final tree, and a maintainer sign-off comment (the S4
-  account rule); any of the three missing BLOCKS. An implementation PR that uses that form
-  to get past a mismatch BLOCKS — a plan that cannot conform is the operator's question,
-  not the agent's edit.
-- The map's `**Winning candidate:**` names the SAME candidate the `### Spike` block's
-  `**Winner:**` names. A spike decides the mechanism, never its conformance: a diff that
-  implements a winner the map does not name (or names a different one) BLOCKS. The map
-  cannot prove it was written before the first edit — judge the two artifacts against each
-  other, and say so, rather than claiming an order the body cannot evidence.
-- Existing non-conforming code the diff does not touch is design debt, not a finding.
-
-## THE ARCHITECTURE GATE
-
-_Folded check `ARCH` — now part of C3._
-
-Validate the PR's PLACEMENT, not just its code. Derive what
-the functionality IS — independent of where the author put it — then apply:
-
-- **GOAL-FIT.** Does the PR advance (or at minimum not regress) charly's goals — the
-  plugin-host END-STATE? A locally-CORRECT PR that moves the architecture BACKWARD
-  (capability code into core, a re-coupled seam) is CHANGES-REQUESTED even with every test
-  green.
-
-- **THE PLACEMENT TEST — is each piece at the RIGHT layer?**
-  - core (`charly/`) ONLY IF it is plugin loading, the provider registry/transports,
-    prescan-dispatch, or the reverse-channel broker — anything ELSE in core is wrong layer.
-  - sdk ONLY IF it is a kind-blind, reusable MECHANISM consumed by more than one plugin
-    (or a plugin + the host) with sdk-only deps (→ a kit), or a wire SHAPE (→ `spec`,
-    CUE-first).
-  - candy (a plugin) for every CAPABILITY (verbs, kinds, commands, deploy/build/check
-    behaviours, policies).
-
-- **THE COUNTERFACTUAL.** For each layer the PR touches, ask explicitly: "would this be
-  BETTER one layer further OUT?" (core→sdk, sdk→candy) — the bias is OUTWARD.
-
-- **Mechanical sub-checks (deterministic):**
-  - No new or grown `charly/*_aliases.go` re-export — alias files have NO migration
-    exception. If the diff adds or grows an alias file, BLOCK.
-  - No NEW `charly/` import of an sdk mechanism kit (`kit`/`deploykit`/`buildkit`/
-    `loaderkit`/`vmshared`/…) — EXCEPT the residual-call-site import created when a
-    mechanism's BODY moves OUT of core in the SAME PR (net core-LOC NEGATIVE), with each
-    residual site inventoried "until-K<n>". An import that brings capability INTO core, or
-    one without the same-PR body-move, stays a blocker.
-  - A `*Legacy*`-named identifier introduced alongside a body move is a relocation smell —
-    flag it; a redesign that DROPS the "Legacy" name+shape is expected.
-
-- **VERDICT DUTY.** Your output must state the placement verdict explicitly — `placement:
-  CORRECT` or `placement: SHOULD-BE-<core|sdk|candy> (<what moves where>)` — alongside
-  a per-item trace.
-
-
-C2 — spike every candidate solution before implementing. The RCA names the cause; before the
-first implementation edit, the author lists every plausible solution for that cause and spikes
-each one, on a live `disposable: true` target or against the real generator or artifact. The
-candidate that works is the one implemented, and its success is the RCA's proof; a round in which
-no candidate works means the RCA is wrong and must be redone. From the body and the diff:
-- A change that fixes or implements behaviour carries a `### Spike` block under `## How tested`:
-  the RCA's claim, EVERY candidate spiked with its instrument, pasted command output, exit code
-  and result (works / fails), the winner, and the RCA verdict. A missing block BLOCKS.
-- The candidates are the plausible solutions to the cause, never the cause itself. A round that
-  spiked one candidate and names no other plausible one (nor why none exists) BLOCKS.
-- The diff implements the winner the round names, and that winner is the one the C3
-  plan-conformance map's `**Winning candidate:**` names. Implementing when the round
-  reports no working candidate, implementing a candidate other than the winner, or
-  implementing one the C3 map does not name, BLOCKS.
-- A "spike" that only reads docs or code, or asserts a result with no pasted command output, is
-  not a spike and BLOCKS. You cannot re-run it: cross-check the pasted output for internal
-  consistency.
-- An exemption is exactly one of: a typo, a comment, a prose-only change, a revert to a
-  previously proven state, or a spike-equivalent (a regression test that fails on the unmodified
-  tree and passes with the fix, or a live bed run at the exact boundary, pasted). The body names
-  the exemption and why it applies; an unnamed, invented or inapplicable exemption BLOCKS.
-- A spike never replaces C11: the C11 proof of the final code is still required.
+C12 — git safety. The body states `git status` was checked before any destructive action; no
+force-push, history rewrite, or hook bypass appears in the commits or evidence.
 
 ### Comment intake and cross-PR awareness
 
