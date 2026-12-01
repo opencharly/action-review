@@ -18,8 +18,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CHARLY_VERSION: ${{ vars.CHARLY_VERSION }}
         run: |
-          # ONE engine in this job: the org pin. The review gate
-          # (.github/workflows/ai-review.yml) refuses to run an unpublished engine — it
+          # ONE engine in this job: the org pin. The org-required review gate
+          # (opencharly/.github pr-validator.yml) refuses to run an unpublished engine — it
           # enforces vars.CHARLY_VERSION and downloads exactly that release — so the config
           # gate must validate the contract with the engine the gate RUNS, or it is green
           # for an engine no gate ever runs (opencharly/.github#126, #162).
@@ -61,6 +61,14 @@ jobs:
           done
           if grep -n 'REVIEW_PLAN_PATH\|REVIEW_PROMPT_PATH' charly.yml; then
             echo "::error::charly.yml still declares a retired review-path knob (opencharly/.github#126)"
+            exit 1
+          fi
+          # The per-repo review workflow is GONE (opencharly/opencharly#1382, R2): the
+          # org-required `charly/pr-validator` reviews every PR in this repo as it does in
+          # every other repo, so a second gate here would be a duplicate implementation of
+          # the same behaviour. A reappearing file would be that regression, so assert ABSENCE.
+          if [ -e .github/workflows/ai-review.yml ]; then
+            echo "::error::.github/workflows/ai-review.yml is retired (opencharly/opencharly#1382) but present — the org-required gate already reviews every PR"
             exit 1
           fi
           # The canonical IN-TREE rulebook is rulebook/rulebook.md, generated from its sources.

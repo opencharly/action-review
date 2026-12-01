@@ -33,7 +33,7 @@ defaults:
 review-contract:
   candy:
     description: |
-      The ai-review gate's contract: every value a review run needs is an env var
+      The review gate's contract: every value a review run needs is an env var
       (set from GitHub vars/secrets or the defaults below), and the full rulebook is
       AI_REVIEW_PROMPT. Wires plugin-review into the closure and, in the self-hosted
       variant, is composed by the review-runner image to carry the baked defaults.
