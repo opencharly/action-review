@@ -60,7 +60,7 @@ export function assemble(root, sources) {
     if (body.trim() === "") throw new Error(`empty source ${rel} — a section with no text is a missing section`);
     parts.push(body.endsWith("\n") ? body : `${body}\n`);
   }
-  return parts.join("");
+  return parts.join("\n");
 }
 
 function readSources(root) {
