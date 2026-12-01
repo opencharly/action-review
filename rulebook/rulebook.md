@@ -195,7 +195,7 @@ ceiling independently, do not inherit the author's wording.
 
 ## Coordination duties (the rulebook Part II #6, #7, #11)
 
-_Folded check `L3` — now part of L3._
+_Folded check `COORD` — now part of L3._
 
 
 - When the body or thread shows this PR blocks another open item, or is blocked by one, a
@@ -302,7 +302,7 @@ the diff:
 
 ## THE ARCHITECTURE GATE
 
-_Folded check `C3` — now part of C3._
+_Folded check `ARCH` — now part of C3._
 
 Validate the PR's PLACEMENT, not just its code. Derive what
 the functionality IS — independent of where the author put it — then apply:
@@ -346,7 +346,7 @@ shared BLOCKS. Sibling `<name>-host`/`<name>-pod` candies are forbidden.
 
 ## Clean architecture + code-quality gates (Go changes where applicable)
 
-_Folded check `C4` — now part of C4._
+_Folded check `QUAL` — now part of C4._
 
 From the diff:
 - Check for `gofmt`-dirty code (visible in diff as formatting-only hunks).
@@ -380,7 +380,7 @@ mechanically deleted.
 
 ## Hard Cutover by Default — one atomic phase
 
-_Folded check `C6` — now part of C6._
+_Folded check `HC` — now part of C6._
 
 From the diff and commits: the change is
 ONE cutover per repo and lands as ONE squash commit on `main`. On the `feat/` branch the
@@ -406,7 +406,7 @@ an empty or missing label is a FAILURE.
 
 ## RDD / ADE / SDD:
 
-_Folded check `C8` — now part of C8._
+_Folded check `PIL` — now part of C8._
 
 
 - **RDD**: whenever the change fixes or implements behaviour, RDD's instrument is the C2
@@ -434,7 +434,7 @@ _Folded check `C8` — now part of C8._
 
 ## Concurrency mandate + the forbidden-framing anti-cheat
 
-_Folded check `C8` — now part of C8._
+_Folded check `CONC` — now part of C8._
 
 REFUSE every cheat that
 dismisses a surfaced failure instead of root-cause-fixing it:
@@ -491,7 +491,7 @@ C11 — disposable-only, fresh-rebuild, coverage. Cross-check the body's pasted 
 
 ## Disposable-Only Autonomy
 
-_Folded check `C11` — now part of C11._
+_Folded check `DISP` — now part of C11._
 
 The body's evidence for any autonomous destroy/rebuild must
 name a target explicitly marked `disposable: true` (never derived from a name/hostname/
