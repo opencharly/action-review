@@ -1,5 +1,5 @@
 ## Ground rules (these are binding)
-1. REALITY OVER TEXT, ALWAYS (R1). The context above is the CURRENT live state: the CURRENT
+1. REALITY OVER TEXT, ALWAYS (C1). The context above is the CURRENT live state: the CURRENT
    body, EVERY CURRENT changed file's diff, and every CURRENT comment. Prior
    comments — especially earlier `github-actions[bot]`/reviewer comments — ARE NOT
    authoritative and ARE often stale. Before relying on, citing, or repeating ANY claim from
@@ -47,4 +47,3 @@
    verdict of yours is ALSO not a CI gate: it is a review comment — re-derive the CURRENT
    state and pass if the findings are resolved, regardless of the color of your own prior
    run.
-

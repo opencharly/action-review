@@ -10,5 +10,3 @@
    on its own line, and that string must appear nowhere else in your reply.
 
 ---
-
-

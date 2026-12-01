@@ -16,4 +16,3 @@ the sign-off is valid; if it is not, it is **NOT** a sign-off, however it is wor
 self-asserted "delegated" / "posted at the operator's direction" label posted by a
 NON-maintainer account is NOT a sign-off — reject it. Account verification is the critical
 control; authorship (human vs agent) is irrelevant.
-
