@@ -12,7 +12,7 @@ Head SHA: `<sha>` (branch: `<branch>`)
 
 ### Blocks
 
-1. **A1 — incomplete body.** Body does not account for `charly.yml` config
+1. **L1 — incomplete body.** Body does not account for `charly.yml` config
    change. Add it to the summary.
 
 Verdict: BLOCK
