@@ -1,12 +1,13 @@
 # AGENTS.md — action-review
 
-The GitHub Actions config for OpenCharly's AI PR-review gate, built on charly +
-the [plugin-review](https://github.com/opencharly/plugin-review) plugin only. The
-gate runs the welded `charly review` word on a standard GitHub runner by default
-(self-hosted opt-in via `vars.REVIEW_RUNNER_LABEL`), configured entirely from
-`charly.yml` — the review contract. The rulebook's ONE in-tree reading is `rulebook/rulebook.md`,
+The review **contract** for OpenCharly's AI PR-review gate, built on charly +
+the [plugin-review](https://github.com/opencharly/plugin-review) plugin only. The gate that
+runs it is the org-required `charly/pr-validator` (`opencharly/.github`), on a standard
+GitHub runner by default (self-hosted opt-in via `vars.REVIEW_RUNNER_LABEL`); this repo
+holds what that gate is configured from — `charly.yml`, the review contract — plus the
+optional self-hosted runner image. The rulebook's ONE in-tree reading is `rulebook/rulebook.md`,
   generated from the ordered sources in `rulebook/sources.txt`. It is NOT yet the rulebook
-  in force: both gates still forward the `AI_REVIEW_PROMPT` org variable, and that variable's text
+  in force: the org gate still forwards the `AI_REVIEW_PROMPT` org variable, and that variable's text
   lags this file by one revision (it still carries the short R11). Reading this file instead is a
   separate promotion, producer-first.
 
@@ -16,9 +17,9 @@ Canonical files:
   `AI_REVIEW_*` `var:` surface, composing
   `plugin-review`) and the `review-runner:` candy (the `enabled: false`
   self-hosted image definition).
-- `.github/workflows/ai-review.yml` — the gate itself; `.github/workflows/ci.yml`
-  — `charly box validate` + the retired-mechanism absence gates + actionlint;
-  `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
+- `.github/workflows/ci.yml` — `charly box validate` + the retired-mechanism absence
+  gates + actionlint; `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/`
+  on merge.
 - `docs/action-review.md` — the env/secret table, deploy, and cutover notes.
 - `README.md` — user overview only; never agent guidance.
 
@@ -54,13 +55,17 @@ skill projected) is recorded against `opencharly/opencharly#291`.
   `charly box validate: OK — checked 5 candies, 7 distros, 7 builders; 0 warnings, 0 errors`
   on this tree — so the workaround is gone and the divergence is closed
   (`opencharly/.github#162`).
-- The gate itself is `.github/workflows/ai-review.yml`. It is configured entirely by
-  the `AI_REVIEW_*` vars: it runs the org-pinned engine and forwards the live org
-  variable `AI_REVIEW_PROMPT`. Both gates still forward that variable; the single
-  in-tree reading of the rulebook is `rulebook/rulebook.md`, and the org workflow reads
-  that file instead once its own change lands (`opencharly/.github#126`).
-- The merge gate is the **org-wide** `charly/pr-validator` (required check
-  `validate / validate`, defined in `opencharly/.github`).
+- **This repo carries NO review workflow of its own.** The reviewer is the
+  **org-required** `charly/pr-validator` (required check `validate / validate`, defined in
+  `opencharly/.github` and applied by the org ruleset to every PR in every repo, this one
+  included). The per-repo `ai-review.yml` ran the same engine on the same rulebook for a
+  second, non-required verdict on every head, which is the duplication R2 forbids; it is
+  deleted (`opencharly/opencharly#1382`). What stays here is the **contract** that gate
+  and the self-hosted `review-runner` image are configured from (`AI_REVIEW_*` in
+  `charly.yml`) and the environment/secret table in `docs/action-review.md`. The org gate
+  forwards the live org variable `AI_REVIEW_PROMPT`; the single in-tree reading of the
+  rulebook is `rulebook/rulebook.md`, and the org workflow reads that file instead once its
+  own change lands (`opencharly/.github#126`).
 
 ## Modify this repo
 
@@ -80,7 +85,7 @@ skill projected) is recorded against `opencharly/opencharly#291`.
   form). Do not describe the two as equal. The promotion is its own change in `opencharly/.github`.
 - The committed COPY of the org variable is retired, not mirrored: no copy of the prompt is
   kept in step by discipline any more (the two-rulebooks defect of `opencharly/.github#126`,
-  opencharly/opencharly#1376). The variable itself is NOT retired: both gates forward it
+  opencharly/opencharly#1376). The variable itself is NOT retired: the org gate forwards it
   until the promotion leg lands, and `rulebook/rulebook.md` is the canonical IN-TREE artifact.
 
 ## Landing

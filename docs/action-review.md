@@ -1,14 +1,20 @@
-# action-review — the org AI PR-review gate (charly config)
+# action-review — the org AI PR-review gate's contract (charly config)
 
-This repo declares the org's AI PR-review gate: a GitHub Actions workflow
-(standard runner by default, self-hosted opt-in) that runs the `plugin-review`
-charly plugin. Everything except secrets is configured here
-in `charly.yml`; secrets arrive as GitHub secrets → job env vars.
+This repo declares the org's AI PR-review gate **contract**: everything except secrets is
+configured here in `charly.yml` (the `review-contract` candy), and secrets arrive as GitHub
+secrets → job env vars. The workflow that RUNS the gate is the org-required
+`charly/pr-validator` (`opencharly/.github` `pr-validator.yml`), applied by the org ruleset to
+every pull request in every repo. This repo carries no review workflow of its own: a per-repo
+`ai-review.yml` used to run the same engine and the same rulebook for a second, non-required
+verdict on every head, and it was deleted as the duplication it was
+(`opencharly/opencharly#1382`).
 
 ## Repos
 
 - `opencharly/plugin-review` — the charly plugin (verb:pr + command:review).
-- `opencharly/action-review` (this repo) — the workflow + config.
+- `opencharly/.github` — the org-required `charly/pr-validator` workflow that runs the gate.
+- `opencharly/action-review` (this repo) — the contract it is configured from, the rulebook
+  sources it reads, and the optional self-hosted runner image.
 
 ## Environment (`ai-review`)
 
@@ -26,5 +32,5 @@ charly config review-runner -e RUNNER_ORG=opencharly -e RUNNER_TOKEN="$TOKEN"
 charly start review-runner
 ```
 then set `REVIEW_RUNNER_LABEL=review-runner` in the repo/org environment. The
-default path (ubuntu-latest) needs none of this — the workflow downloads the charly
-release binary + welded-plugins tarball and runs the same steps.
+default path (ubuntu-latest) needs none of this — the org gate downloads the charly
+release binary + welded-plugins tarball and runs the same steps against this contract.
