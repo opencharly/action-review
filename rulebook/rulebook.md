@@ -340,9 +340,13 @@ the functionality IS — independent of where the author put it — then apply:
   a per-item trace.
 
 
-C4 — no duplication. From the diff, look for patterns/predicates/filters/guards that
-land in a second place where one already exists. A copy-pasted block that should have been
-shared BLOCKS. Sibling `<name>-host`/`<name>-pod` candies are forbidden.
+C4 — no duplication; reuse or delete before you add. From the diff, look for
+patterns/predicates/filters/guards that land in a second place where one already exists. A
+copy-pasted block that should have been shared BLOCKS. Sibling `<name>-host`/`<name>-pod`
+candies are forbidden. A NEW mechanism, flag, branch, command or file that re-implements
+behaviour an existing one already provides (the same verb, a DESIGN mechanism row, a helper
+in the touched package) BLOCKS: the change must reuse or extend the canonical one, or say in
+the body why it cannot (the rulebook's First principles questions 1, 2 and 4).
 
 ## Clean architecture + code-quality gates (Go changes where applicable)
 
@@ -366,7 +370,10 @@ magic-number tuning (a magic value should be named + config-sourced), no
 environment-specific/"works on my machine" shim, no ad-hoc `podman`/`docker`/`virsh`/
 `systemctl` against a charly-managed resource. A race "fixed" with a delay instead of a
 sync primitive BLOCKS. (Distinguish `exec.Command("podman"/…)` where charly IS the
-orchestrator — that is allowed.)
+orchestrator — that is allowed.) No shortcut on a shortcut: a change that builds new
+behaviour ON an existing workaround visible in the touched code (it calls, extends or
+special-cases a sleep, a retry, a fallback, a magic value or a duplicate) instead of removing
+it, or filing it with an issue number under `## Filed issues`, BLOCKS.
 
 C6 — hard cutover + grep self-test. From the diff, every removed/renamed identifier
 AND every false/outdated claim should be swept in the SAME commit. Look for transitional /
@@ -377,6 +384,12 @@ still references it, that is a contradiction. For producer-repo symbol removal, 
 should state liveness was checked against the consumer's `origin/main` (not a sibling
 unmerged branch). A sweep produces a CANDIDATE list — note that hits must be read, not
 mechanically deleted.
+
+The RSI ratchet: the touched area ends net simpler or more correct, and the body says
+what got better (a duplicate deleted, a mechanism collapsed into an existing row, a workaround
+removed, a stale claim corrected) and names the skill and heading where a lesson the change
+paid for was codified. A body with no such statement, or a diff that leaves the touched area
+more complex with no First-principles justification for the added surface, BLOCKS.
 
 ## Hard Cutover by Default — one atomic phase
 
