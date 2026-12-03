@@ -6,10 +6,10 @@ runs it is the org-required `charly/pr-validator` (`opencharly/.github`), on a s
 GitHub runner by default (self-hosted opt-in via `vars.REVIEW_RUNNER_LABEL`); this repo
 holds what that gate is configured from — `charly.yml`, the review contract — plus the
 optional self-hosted runner image. The rulebook's ONE in-tree reading is `rulebook/rulebook.md`,
-  generated from the ordered sources in `rulebook/sources.txt`. It is NOT yet the rulebook
-  in force: the org gate still forwards the `AI_REVIEW_PROMPT` org variable, and that variable's text
-  lags this file by one revision (it still carries the short R11). Reading this file instead is a
-  separate promotion, producer-first.
+generated from the ordered sources in `rulebook/sources.txt`. The rulebook in force is the
+`AI_REVIEW_PROMPT` org variable, which the org gate forwards; the operator sets it to this
+file after each merge here, so between a merge and that re-sync the variable is one revision
+behind. The umbrella's `scripts/check-validator-rule-map.mjs` reports that window.
 
 Canonical files:
 
@@ -26,7 +26,7 @@ Canonical files:
 The repo carries no `skill:` entity, so no owning `/charly-<family>:<name>` skill
 is projected into the marketplace corpus.
 
-## Load these skills first (R0)
+## Load these skills first (C0)
 
 - `/charly-internals:repo-setup` — the org ruleset, the org-required
   `charly/pr-validator` workflow, native auto-merge, and tag-on-merge CalVer; this
@@ -46,20 +46,13 @@ skill projected) is recorded against `opencharly/opencharly#291`.
   mechanism is ABSENT (`review-plan.yml`, `prompt/validator.md`, and any
   `REVIEW_PLAN_PATH`/`REVIEW_PROMPT_PATH` in `charly.yml`), asserts the rulebook IS the
   generated artifact of its sources, and lints the workflows with `actionlint`. So the pin the
-  review gate enforces is verified **and** is what validates the contract — a config gate
-  green for an engine no gate runs is the `opencharly/.github#126` defect.
-  It used to install the LATEST release for `box validate` while only verifying the pin,
-  because the pin of that day (`v2026.271.0950`) predated the config-stamp retirement
-  (`charly#754` / umbrella `#340`) and rejected the stamp-less contract. The pin has since
-  advanced past that retirement — measured 2026-10-13, `v2026.278.0912` reports
-  `charly box validate: OK — checked 5 candies, 7 distros, 7 builders; 0 warnings, 0 errors`
-  on this tree — so the workaround is gone and the divergence is closed
-  (`opencharly/.github#162`).
+  review gate enforces is verified **and** is what validates the contract: a config gate
+  green for an engine no gate runs would prove nothing about the engine that reviews.
 - **This repo carries NO review workflow of its own.** The reviewer is the
   **org-required** `charly/pr-validator` (required check `validate / validate`, defined in
   `opencharly/.github` and applied by the org ruleset to every PR in every repo, this one
   included). The per-repo `ai-review.yml` ran the same engine on the same rulebook for a
-  second, non-required verdict on every head, which is the duplication R2 forbids; it is
+  second, non-required verdict on every head, which is the duplication C4 forbids; it is
   deleted (`opencharly/opencharly#1382`). What stays here is the **contract** that gate
   and the self-hosted `review-runner` image are configured from (`AI_REVIEW_*` in
   `charly.yml`) and the environment/secret table in `docs/action-review.md`. The org gate
@@ -69,8 +62,7 @@ skill projected) is recorded against `opencharly/opencharly#291`.
 
 ## Modify this repo
 
-- Every `AI_REVIEW_*` value is declared in `charly.yml` at its currently-used
-  production default (API keys are secrets, never committed); the opencharly org
+- Every `AI_REVIEW_*` value is declared in `charly.yml` at its production default (API keys are secrets, never committed); the opencharly org
   GitHub settings can override every value, since each name is an org VARIABLE
   (`AI_REVIEW_API_KEY` is a SECRET) forwarded to the runner as env.
 - There is no step list and no plan file: what a review runs is configured by the
@@ -80,13 +72,12 @@ skill projected) is recorded against `opencharly/opencharly#291`.
   the ordered sources in `rulebook/sources.txt` (the protocol plus one file per check id).
   Edit a source, never the artifact; `--check` fails on any drift and ci.yml runs it on every
   PR, so a hand edit cannot ship a prompt the sources do not produce.
-- What the gate ENFORCES today is still the `AI_REVIEW_PROMPT` org variable, and its text is one
-  revision BEHIND this file (41,055 bytes here vs 39,234 live: the live R11 is the short
-  form). Do not describe the two as equal. The promotion is its own change in `opencharly/.github`.
-- The committed COPY of the org variable is retired, not mirrored: no copy of the prompt is
-  kept in step by discipline any more (the two-rulebooks defect of `opencharly/.github#126`,
-  opencharly/opencharly#1376). The variable itself is NOT retired: the org gate forwards it
-  until the promotion leg lands, and `rulebook/rulebook.md` is the canonical IN-TREE artifact.
+- What the gate ENFORCES is the `AI_REVIEW_PROMPT` org variable. After a merge here it is one
+  revision behind this file until the operator re-syncs it; do not describe the two as equal
+  without comparing them (`gh variable get AI_REVIEW_PROMPT --org opencharly`).
+- No copy of the org variable is kept in this repo: two copies kept equal by discipline
+  drift. `rulebook/rulebook.md` is the one in-tree artifact, and the org gate forwards the
+  variable set from it.
 
 ## Landing
 
