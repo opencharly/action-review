@@ -443,7 +443,7 @@ comment, code comment and script header the diff adds or changes. From the diff:
   "previously", "no longer", "retired", "superseded", "replaced"), a "now" or "currently"
   that implies a before, or an issue or pull-request number given as the reason for a rule,
   in ADDED guidance prose BLOCKS. History belongs in the PR body, which becomes the
-  changelog; a `CHANGELOG/` file and a quoted tool output are not guidance.
+  squash commit; a quoted tool output is not guidance.
 - **Outdated text is a violation.** A statement in a touched file that the diff's own code,
   config or schema contradicts BLOCKS. A change that alters behaviour and leaves a text
   describing the old behaviour — in a file the diff touches, or in a sibling the body's own
