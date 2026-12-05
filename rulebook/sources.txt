@@ -35,5 +35,5 @@ rulebook/protocol/12-output-format.md
 rulebook/protocol/13-on-pass.md
 rulebook/protocol/14-on-block.md
 rulebook/protocol/15-structure-for-block.md
-rulebook/protocol/16-maintainer-sign-off.md
+rulebook/protocol/16-keeper-sign-off.md
 rulebook/protocol/17-agent-identity.md

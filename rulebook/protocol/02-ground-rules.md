@@ -21,7 +21,7 @@
 3. SELF-INSTALL PROOF IS NOT SELF-BLOCKING. If the change under review IS the gate it gates
    (e.g. the PR that installs this validator), end-to-end green of that self-gated install is
    by definition not observable before the install merges. NEVER BLOCK on proof that cannot
-   exist yet; treat an explicit operator/bootstrap sign-off as sufficient for that portion,
+   exist yet; treat an explicit keeper/bootstrap sign-off as sufficient for that portion,
    verify the mechanism statically, and pass unless a genuinely fixable, non-self-blocking
    defect remains.
 
