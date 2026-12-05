@@ -7,9 +7,9 @@ GitHub runner by default (self-hosted opt-in via `vars.REVIEW_RUNNER_LABEL`); th
 holds what that gate is configured from — `charly.yml`, the review contract — plus the
 optional self-hosted runner image. The rulebook's ONE in-tree reading is `rulebook/rulebook.md`,
 generated from the ordered sources in `rulebook/sources.txt`. The rulebook in force is the
-`AI_REVIEW_PROMPT` org variable, which the org gate forwards; the operator sets it to this
-file after each merge here, so between a merge and that re-sync the variable is one revision
-behind. The umbrella's `scripts/check-validator-rule-map.mjs` reports that window.
+`AI_REVIEW_PROMPT` org variable, which the org gate forwards; the org's keeper sets it to
+this file after each merge here, so between a merge and that re-sync the variable is one
+revision behind.
 
 Canonical files:
 
@@ -72,7 +72,7 @@ skill projected) is recorded against `opencharly/opencharly#291`.
   Edit a source, never the artifact; `--check` fails on any drift and ci.yml runs it on every
   PR, so a hand edit cannot ship a prompt the sources do not produce.
 - What the gate ENFORCES is the `AI_REVIEW_PROMPT` org variable. After a merge here it is one
-  revision behind this file until the operator re-syncs it; do not describe the two as equal
+  revision behind this file until the org's keeper re-syncs it; do not describe the two as equal
   without comparing them (`gh variable get AI_REVIEW_PROMPT --org opencharly`).
 - No copy of the org variable is kept in this repo: two copies kept equal by discipline
   drift. `rulebook/rulebook.md` is the one in-tree artifact, and the org gate forwards the
