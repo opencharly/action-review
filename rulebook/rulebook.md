@@ -161,8 +161,7 @@ promises future work ("will test") BLOCKS. Require ALL of:
   variant of the block (another URL, another wording), a second copy, authored prose
   around it, the block between the `Agent:` line and the trailer, or the block standing in
   for a missing trailer. This is the one exemption, in L1, L3 and "Agent identity &
-  coordination" alike; the body linter registers the same block as `HARNESS_WATERMARKS`
-  in `opencharly/marketplace` `scripts/pr_body_lint.py` (`opencharly/opencharly#1473`).
+  coordination" alike.
 - **`## Filed issues`** whenever C1 filed or updated an issue for a non-blocking finding:
   each entry is a real `<owner>/<repo>#<n>` with a one-line description and the issue's three
   labels — exactly one `category:`, one `type:` and one `basis:` (the rulebook's "Issue
@@ -705,7 +704,7 @@ Agents coordinate on the live thread; the following are coordination metadata, N
   closed set: `CLAIM`, `OWNING`, `HANDING OVER`, `TAKING OVER`, `WAITING`, `HOLDING`,
   `CLEARED`, `STATUS`, `RESOLVED`. The next line may name the addressee
   (``to: `<slug>` ``). A `TAKING OVER` names its authority (`hand-off`,
-  `operator`, `window-expired`). Treat these as coordination metadata, not as review
+  `keeper`, `window-expired`). Treat these as coordination metadata, not as review
   findings. A takeover waits for the 60-minute comment-first window; a PR closed and
   superseded names its successor (`RESOLVED — superseded by #n`) and the successor names
   its predecessor.
