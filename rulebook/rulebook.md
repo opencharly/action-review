@@ -324,6 +324,17 @@ the diff:
   implements a winner the map does not name (or names a different one) BLOCKS. The map
   cannot prove it was written before the first edit — judge the two artifacts against each
   other, and say so, rather than claiming an order the body cannot evidence.
+- **DESIGN on `main` is authoritative** over older code, skills, issue or PR comments and
+  memory, and a clear DESIGN wins over working, shipped code. A diff that keeps, wraps or
+  adapts around existing functionality it touches that diverges from a clear DESIGN row,
+  instead of reimplementing it to DESIGN with its migrate row, BLOCKS. A diff that adds a
+  stand-in for a feature DESIGN specifies and the tree lacks — a workaround, or new content in
+  a shape DESIGN retires, such as a hand-written `check-*` deployment (DESIGN §16.7) — instead
+  of implementing that feature producer-first, BLOCKS.
+- **Functionality DESIGN lacks** is added first, by its own keeper-signed amendment that adds it
+  generically as a row of an existing mechanism (§1.1 M1–M8). A diff that ships a one-off for
+  it, or adds it to DESIGN inside the implementation PR, BLOCKS. A design-change body cites the
+  keeper sign-off by its comment link; a body that names none BLOCKS.
 - Existing non-conforming code the diff does not touch is design debt, not a finding.
 
 ## THE ARCHITECTURE GATE
@@ -391,7 +402,11 @@ From the diff:
   these gates BLOCKS regardless of CI status.
 
 
-C5 — no ad-hoc workarounds. From the diff: no sleep/poll-retry-on-flake, no unnamed
+C5 — no ad-hoc workarounds. From the diff: no suppression that hides a failure
+(`2>/dev/null`, `|| true`, `//nolint`, `skip_if_unavailable=1`, a skipped check), no fallback
+or degrade branch, no race-hiding serialization (a global lock, fewer parallel jobs), no
+environment variable pinned to compensate, no disposable target patched in place, no
+stand-in for a feature DESIGN specifies or lacks (C3), no sleep/poll-retry-on-flake, no unnamed
 magic-number tuning (a magic value should be named + config-sourced), no
 environment-specific/"works on my machine" shim, no ad-hoc `podman`/`docker`/`virsh`/
 `systemctl` against a charly-managed resource. A race "fixed" with a delay instead of a
