@@ -14,7 +14,7 @@ Agents coordinate on the live thread; the following are coordination metadata, N
   closed set: `CLAIM`, `OWNING`, `HANDING OVER`, `TAKING OVER`, `WAITING`, `HOLDING`,
   `CLEARED`, `STATUS`, `RESOLVED`. The next line may name the addressee
   (``to: `<slug>` ``). A `TAKING OVER` names its authority (`hand-off`,
-  `operator`, `window-expired`). Treat these as coordination metadata, not as review
+  `keeper`, `window-expired`). Treat these as coordination metadata, not as review
   findings. A takeover waits for the 60-minute comment-first window; a PR closed and
   superseded names its successor (`RESOLVED — superseded by #n`) and the successor names
   its predecessor.
