@@ -1,9 +1,9 @@
-defaults:
-  registry: ghcr.io/opencharly
-  tag: auto
-  platform: [linux/amd64]
-  build: [pac]
-
+default:
+  # D-DEF: the document default is #DocumentDefault — a node default plus the one
+  # document-level host-bound value (D-CANDY-10). This repository declares no box, so
+  # the retired `tag:`/`platform:`/`build:` keys had no consumer and are gone; the
+  # machine's build/retention settings are its own `section:` (D-STORE-2).
+  image_registry: ghcr.io/opencharly
 # ── THE CONTRACT (runs on ANY runner: standard or self-hosted). ──
 # THIS IS THE charly.yml THE RUNNERS ACTUALLY CHECK OUT (as `runner-config`). Every
 # AI_REVIEW_* value is declared here as a var: default at its CURRENTLY-USED
