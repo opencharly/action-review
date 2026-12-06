@@ -1,8 +1,5 @@
-defaults:
-  registry: ghcr.io/opencharly
-  tag: auto
-  platform: [linux/amd64]
-  build: [pac]
+default:
+  image_registry: ghcr.io/opencharly
 
 # ── THE CONTRACT (runs on ANY runner: standard or self-hosted). ──
 # THIS IS THE charly.yml THE RUNNERS ACTUALLY CHECK OUT (as `runner-config`). Every
@@ -131,6 +128,7 @@ review-runner:
   candy:
     enabled: false
     base: cachyos.cachyos
+    tag: auto
     build: [pac]
     network: host
     platform: [linux/amd64]
