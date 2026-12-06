@@ -1,9 +1,5 @@
-defaults:
-  registry: ghcr.io/opencharly
-  tag: auto
-  platform: [linux/amd64]
-  build: [pac]
-
+default:
+    image_registry: ghcr.io/opencharly
 # ── THE CONTRACT (runs on ANY runner: standard or self-hosted). ──
 # THIS IS THE charly.yml THE RUNNERS ACTUALLY CHECK OUT (as `runner-config`). Every
 # AI_REVIEW_* value is declared here as a var: default at its CURRENTLY-USED
@@ -31,114 +27,113 @@ defaults:
 # (opencharly/opencharly#1376). The AI_REVIEW_PROMPT org variable remains the value the gate
 # forwards until the org workflow reads this file; that switch is its own change.
 review-contract:
-  candy:
-    description: |
-      The review gate's contract: every value a review run needs is an env var
-      (set from GitHub vars/secrets or the defaults below), and the full rulebook is
-      AI_REVIEW_PROMPT. Wires plugin-review into the closure and, in the self-hosted
-      variant, is composed by the review-runner image to carry the baked defaults.
-      Every value may be overridden in the opencharly org GitHub settings.
     candy:
-      - '@github.com/opencharly/plugin-review/candy/plugin-review:v2026.270.1323'
-    var:
-      AI_REVIEW_PROVIDER: ollama-cloud
-      AI_REVIEW_MODEL: deepseek-v4.1-flash
-      AI_REVIEW_BASE_URL: https://ollama.com/v1
-      AI_REVIEW_REASONING_EFFORT: high
-      AI_REVIEW_MAX_TOKENS: "262144"
-      AI_REVIEW_STREAM_IDLE_TIMEOUT: "180"
-      AI_REVIEW_ATTEMPT_TIMEOUT: "900"
-      AI_REVIEW_CONTEXT_TOKENS: "1048576"
-      AI_REVIEW_CONTEXT_MARGIN: "16384"
-      AI_REVIEW_TEMPERATURE: "1.0"
-      AI_REVIEW_TOP_P: "0.95"
-      AI_REVIEW_FREQUENCY_PENALTY: "0.5"
-      AI_REVIEW_PRESENCE_PENALTY: "1.0"
-      AI_REVIEW_POST_COMMENT: "true"
-      AI_REVIEW_DEBUG: "1"
-    env_require:
-      - name: RUNNER_ORG
-        description: "GitHub org/user the runner registers with (self-hosted variant)"
-    env_accept:
-      - name: AI_REVIEW_PROVIDER
-        description: "LLM provider name"
-      - name: AI_REVIEW_MODEL
-        description: "Model id for the provider"
-      - name: AI_REVIEW_BASE_URL
-        description: "Provider chat-completions base URL"
-      - name: AI_REVIEW_REASONING_EFFORT
-        description: "Thinking depth: high | medium | low | max | none (empty disables)"
-      - name: AI_REVIEW_MAX_TOKENS
-        description: "Shared reasoning+answer token budget"
-      - name: AI_REVIEW_STREAM_IDLE_TIMEOUT
-        description: "Seconds of streamed silence before the turn fails"
-      - name: AI_REVIEW_ATTEMPT_TIMEOUT
-        description: "Whole-request cap in seconds (0 = no cap)"
-      - name: AI_REVIEW_CONTEXT_TOKENS
-        description: "Model context window (the fail-closed size guard)"
-      - name: AI_REVIEW_CONTEXT_MARGIN
-        description: "Headroom kept below the context window"
-      - name: AI_REVIEW_TEMPERATURE
-        description: "Sampling temperature (vendor default 1.0)"
-      - name: AI_REVIEW_TOP_P
-        description: "Nucleus sampling probability mass"
-      - name: AI_REVIEW_FREQUENCY_PENALTY
-        description: "Frequency penalty (-2..2)"
-      - name: AI_REVIEW_PRESENCE_PENALTY
-        description: "Presence penalty (-2..2)"
-      - name: AI_REVIEW_POST_COMMENT
-        description: "Post the review as ONE PR comment (true/false)"
-      - name: AI_REVIEW_DEBUG
-        description: "Emit the request trace AND dump the full reasoning"
-      - name: AI_REVIEW_STOP
-        description: "Comma-separated stop sequences (the degenerate-repetition guard)"
-      - name: AI_REVIEW_SESSION_ID
-        description: "Provider session affinity id (empty disables affinity)"
-      - name: AI_REVIEW_PROMPT
-        description: "FULL review rulebook; REPLACES the engine's generic embedded default (the live value is the org variable of this name)"
-      - name: REVIEW_REPO
-        description: "Optional owner/repo override (defaults to the triggering repository)"
-      - name: GITHUB_TOKEN
-        description: "GitHub token for the read-only tools"
-      - name: GH_TOKEN
-        description: "Alias of GITHUB_TOKEN"
-    secret_accept:
-      - name: RUNNER_TOKEN
-        description: "GitHub Actions runner registration token (short-lived, one-shot at deploy)"
-      - name: AI_REVIEW_API_KEY
-        description: "LLM provider API key for the AI review (never committed)"
-        key: charly/api-key/ai-review
-      - name: ORG_GITHUB_TOKEN
-        description: "Optional org-scoped PAT for cross-repo review context"
-    plan:
-      - check: the review command is available and self-tests green
-        id: ade-review-present
-        context: [runtime]
-        command: charly review --self-test
-        exit_status: 0
-      - check: verdict extraction is exact (PASS/BLOCK only, line-anchored)
-        id: ade-verdict-matcher
-        context: [runtime]
-        command: charly review --self-test-verdict
-        exit_status: 0
-
+        description: |
+            The review gate's contract: every value a review run needs is an env var
+            (set from GitHub vars/secrets or the defaults below), and the full rulebook is
+            AI_REVIEW_PROMPT. Wires plugin-review into the closure and, in the self-hosted
+            variant, is composed by the review-runner image to carry the baked defaults.
+            Every value may be overridden in the opencharly org GitHub settings.
+        candy:
+            - '@github.com/opencharly/plugin-review/candy/plugin-review:v2026.270.1323'
+        var:
+            AI_REVIEW_PROVIDER: ollama-cloud
+            AI_REVIEW_MODEL: deepseek-v4.1-flash
+            AI_REVIEW_BASE_URL: https://ollama.com/v1
+            AI_REVIEW_REASONING_EFFORT: high
+            AI_REVIEW_MAX_TOKENS: "262144"
+            AI_REVIEW_STREAM_IDLE_TIMEOUT: "180"
+            AI_REVIEW_ATTEMPT_TIMEOUT: "900"
+            AI_REVIEW_CONTEXT_TOKENS: "1048576"
+            AI_REVIEW_CONTEXT_MARGIN: "16384"
+            AI_REVIEW_TEMPERATURE: "1.0"
+            AI_REVIEW_TOP_P: "0.95"
+            AI_REVIEW_FREQUENCY_PENALTY: "0.5"
+            AI_REVIEW_PRESENCE_PENALTY: "1.0"
+            AI_REVIEW_POST_COMMENT: "true"
+            AI_REVIEW_DEBUG: "1"
+        env_require:
+            - name: RUNNER_ORG
+              description: "GitHub org/user the runner registers with (self-hosted variant)"
+        env_accept:
+            - name: AI_REVIEW_PROVIDER
+              description: "LLM provider name"
+            - name: AI_REVIEW_MODEL
+              description: "Model id for the provider"
+            - name: AI_REVIEW_BASE_URL
+              description: "Provider chat-completions base URL"
+            - name: AI_REVIEW_REASONING_EFFORT
+              description: "Thinking depth: high | medium | low | max | none (empty disables)"
+            - name: AI_REVIEW_MAX_TOKENS
+              description: "Shared reasoning+answer token budget"
+            - name: AI_REVIEW_STREAM_IDLE_TIMEOUT
+              description: "Seconds of streamed silence before the turn fails"
+            - name: AI_REVIEW_ATTEMPT_TIMEOUT
+              description: "Whole-request cap in seconds (0 = no cap)"
+            - name: AI_REVIEW_CONTEXT_TOKENS
+              description: "Model context window (the fail-closed size guard)"
+            - name: AI_REVIEW_CONTEXT_MARGIN
+              description: "Headroom kept below the context window"
+            - name: AI_REVIEW_TEMPERATURE
+              description: "Sampling temperature (vendor default 1.0)"
+            - name: AI_REVIEW_TOP_P
+              description: "Nucleus sampling probability mass"
+            - name: AI_REVIEW_FREQUENCY_PENALTY
+              description: "Frequency penalty (-2..2)"
+            - name: AI_REVIEW_PRESENCE_PENALTY
+              description: "Presence penalty (-2..2)"
+            - name: AI_REVIEW_POST_COMMENT
+              description: "Post the review as ONE PR comment (true/false)"
+            - name: AI_REVIEW_DEBUG
+              description: "Emit the request trace AND dump the full reasoning"
+            - name: AI_REVIEW_STOP
+              description: "Comma-separated stop sequences (the degenerate-repetition guard)"
+            - name: AI_REVIEW_SESSION_ID
+              description: "Provider session affinity id (empty disables affinity)"
+            - name: AI_REVIEW_PROMPT
+              description: "FULL review rulebook; REPLACES the engine's generic embedded default (the live value is the org variable of this name)"
+            - name: REVIEW_REPO
+              description: "Optional owner/repo override (defaults to the triggering repository)"
+            - name: GITHUB_TOKEN
+              description: "GitHub token for the read-only tools"
+            - name: GH_TOKEN
+              description: "Alias of GITHUB_TOKEN"
+        secret_accept:
+            - name: RUNNER_TOKEN
+              description: "GitHub Actions runner registration token (short-lived, one-shot at deploy)"
+            - name: AI_REVIEW_API_KEY
+              description: "LLM provider API key for the AI review (never committed)"
+              key: charly/api-key/ai-review
+            - name: ORG_GITHUB_TOKEN
+              description: "Optional org-scoped PAT for cross-repo review context"
+        plan:
+            - check: the review command is available and self-tests green
+              id: ade-review-present
+              context: [runtime]
+              command: charly review --self-test
+              exit_status: 0
+            - check: verdict extraction is exact (PASS/BLOCK only, line-anchored)
+              id: ade-verdict-matcher
+              context: [runtime]
+              command: charly review --self-test-verdict
+              exit_status: 0
 # ── THE SELF-HOSTED VARIANT (OPTIONAL — the default path needs none of this). ──
 # The layer-charly package (distro.arch) installs charly AND the welded plugins
 # (default variant — the charly weld PR adds plugin-review there) at
 # /usr/lib/charly/plugins; the image composes review-contract for the contract +
 # baked defaults and starts fully armed for the same steps.
 review-runner:
-  candy:
-    enabled: false
-    base: cachyos.cachyos
-    build: [pac]
-    network: host
-    platform: [linux/amd64]
     candy:
-      - review-contract
-      - '@github.com/opencharly/layer-agent-forwarding:v2026.243.0408'
-      - '@github.com/opencharly/pod-github-runner:v2026.243.0410'
-      - '@github.com/opencharly/layer-charly:v2026.243.0408'
-      - '@github.com/opencharly/pod-dbus:v2026.243.1831'
-      - '@github.com/opencharly/layer-container-nesting:v2026.239.1647'
-      - '@github.com/opencharly/layer-gh:v2026.239.1624'
+        enabled: false
+        base: cachyos.cachyos
+        build: [pac]
+        network: host
+        platform: [linux/amd64]
+        candy:
+            - review-contract
+            - '@github.com/opencharly/layer-agent-forwarding:v2026.243.0408'
+            - '@github.com/opencharly/pod-github-runner:v2026.243.0410'
+            - '@github.com/opencharly/layer-charly:v2026.243.0408'
+            - '@github.com/opencharly/pod-dbus:v2026.243.1831'
+            - '@github.com/opencharly/layer-container-nesting:v2026.239.1647'
+            - '@github.com/opencharly/layer-gh:v2026.239.1624'
