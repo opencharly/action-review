@@ -1,4 +1,4 @@
-defaults:
+default:
   registry: ghcr.io/opencharly
   tag: auto
   platform: [linux/amd64]
