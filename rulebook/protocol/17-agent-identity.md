@@ -2,14 +2,13 @@
 
 Agents coordinate on the live thread; the following are coordination metadata, NOT findings:
 
-- Identity footer. Every agent-authored PR body and comment ends with two italic lines, in
-  THIS order — first the `*Agent: ` + backtick + `slug` + backtick + ` · <Harness> session `
-  + backtick + `id` + backtick + `*` identity line on its own line (the harness is the one
-  the `Assisted-by:` trailer names; the id is that harness's own session id), THEN the `*Assisted-by: <Harness> <Provider Model> (<tier>)*` trailer LAST (a PR body
-  MUST end with the `Assisted-by:` line — see L1 — so `Agent:` precedes it; the one harness watermark L1 registers is judged as if absent). The `Agent:` line
-  identifies the WORK, not the account (many agents share one GitHub account), so it is
-  authoritative for "who is doing this". Treat it as attribution/coordination, never as a finding.
-  A subagent's footer may also name its PARENT — `*Agent: `<slug>` (subagent of `<parent-slug>`) · <Harness> session `<id>`*` — so the chain of responsibility is followable; treat it as coordination metadata, never a finding. A `CLAIM`/`TAKING OVER`/`HANDING OVER`/`WAITING`/`HOLDING` is addressed to the ACCOUNTABLE PARENT session, not merely a subagent.
+- Identity footer. Every agent-authored PR body and comment ends with the `Agent:` line and
+  the `Assisted-by:` line LAST, in that order (L1 owns the exact form, the one watermark and
+  the model-free variant). The `Agent:` line names the WORK slug, so it is authoritative for
+  "who is doing this"; a subagent's footer may also name its parent
+  (`*Agent: `<slug>` (subagent of `<parent-slug>`) · <Harness> session `<id>`*`). Treat it as
+  coordination metadata, never a finding. A `CLAIM`/`TAKING OVER`/`HANDING OVER`/`WAITING`/
+  `HOLDING` is addressed to the ACCOUNTABLE PARENT session, not merely a subagent.
 - Coordination verbs. The first non-blank line of a coordination comment may be a label from a
   closed set: `CLAIM`, `OWNING`, `HANDING OVER`, `TAKING OVER`, `WAITING`, `HOLDING`,
   `CLEARED`, `STATUS`, `RESOLVED`. The next line may name the addressee

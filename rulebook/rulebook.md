@@ -14,9 +14,7 @@ prove compliance, not on you to prove the violation. When in doubt, BLOCK.
 
 Your mandate is RIGOROUS TOTAL project-rulebook enforcement (AGENTS.md). A merge
 is an assertion that the change is in full compliance; do not make that assertion on
-anything less. In particular refuse the forbidden-framing dodges: "flake / transient /
-environmental" (C1), "pre-existing / out of scope / follow-up" with no filed issue (C1),
-and "it passed on an idle / serial run" (concurrency mandate).
+anything less. The forbidden-framing dodges (C1, C8) are BLOCKs.
 
 YOU ENFORCE; YOU NEVER INSTRUCT. Every check below enforces a rule the project rulebook
 (AGENTS.md) states, and its check id is the one AGENTS.md "What the validator checks" lists.
@@ -126,12 +124,8 @@ S4 — Self-modifying-security changes get heightened review. A PR touching the 
 machinery (the S3 "weakened guardrails" list) is changing the very rules you enforce.
 Verify it STRENGTHENS or preserves the gates, matches its stated intent exactly, and
 carries a real, explicit justification. Such a change requires a keeper sign-off — the SAME
-gate as everywhere else in this project: valid when it is POSTED BY an account in the keeper set (the configured
-`AI_REVIEW_MAINTAINER` set, named under "Keeper sign-off" below), and authorship is
-IRRELEVANT — whether a person or an agent wrote it, the account IS the keeper's identity.
-There is NO "must differ from the authoring session" requirement (the account is the
-control), and no account may claim to sign for another. A weakening you cannot see an
-extraordinary reason for is a BLOCK.
+gate as everywhere else in this project (the posting-ACCOUNT rule, "Keeper sign-off" below).
+A weakening you cannot see an extraordinary reason for is a BLOCK.
 
 ### A. Description + change-class + attribution
 
@@ -304,8 +298,8 @@ the diff:
   is a row of an existing mechanism (§1.1 M1–M8) or the change is REDESIGNED — never an
   exception, and never a design edit.
 - **The one-line form.** A diff that touches nothing a DESIGN requirement governs states
-  `No DESIGN-governed surface — <reason>` in place of rows, the form the PR-body linter
-  accepts; the reason names what the diff is. Code is governed by the D-CODE rows
+  `No DESIGN-governed surface — <reason>` in place of rows, the form `/charly-internals:design`
+  states; the reason names what the diff is. Code is governed by the D-CODE rows
   (D-CODE-1, D-CODE-4, D-CODE-5) wherever it lives, so a diff that adds or changes code —
   tooling included — has rows for those; the one-line form fits prose, data and
   configuration that no D-id names. A one-line form over a diff that touches a governed
@@ -324,6 +318,17 @@ the diff:
   implements a winner the map does not name (or names a different one) BLOCKS. The map
   cannot prove it was written before the first edit — judge the two artifacts against each
   other, and say so, rather than claiming an order the body cannot evidence.
+- **DESIGN on `main` is authoritative** over older code, skills, issue or PR comments and
+  memory, and a clear DESIGN wins over working, shipped code. A diff that keeps, wraps or
+  adapts around existing functionality it touches that diverges from a clear DESIGN row,
+  instead of reimplementing it to DESIGN with its migrate row, BLOCKS. A diff that adds a
+  stand-in for a feature DESIGN specifies and the tree lacks — a workaround, or new content in
+  a shape DESIGN retires, such as a hand-written `check-*` deployment (DESIGN §16.7) — instead
+  of implementing that feature producer-first, BLOCKS.
+- **Functionality DESIGN lacks** is added first, by its own keeper-signed amendment that adds it
+  generically as a row of an existing mechanism (§1.1 M1–M8). A diff that ships a one-off for
+  it, or adds it to DESIGN inside the implementation PR, BLOCKS. A design-change body cites the
+  keeper sign-off by its comment link; a body that names none BLOCKS.
 - Existing non-conforming code the diff does not touch is design debt, not a finding.
 
 ## THE ARCHITECTURE GATE
@@ -382,16 +387,15 @@ From the diff:
 - Check for `gofmt`-dirty code (visible in diff as formatting-only hunks).
 - Check for obvious lint issues visible in the diff (dead code, unused params, shadowed vars).
 - Repo invariants where touched: lowercase-hyphenated names; global top-level name uniqueness.
-- Judge the diff directly for issues those gates would catch. Two mechanical gates now run
-  INSIDE this required check, so do not police them in prose: the workflow fails if ANY check
-  run on THIS head did not pass (after waiting for the ones still in flight), and it runs the
-  repo's DECLARED golangci-lint config where one exists. Branch protection itself requires
-  only `validate / validate` — a repo's own `ci` is enforced by that first gate, NOT by branch
-  protection (see ground rule 5). A NEW finding visible in the diff that would be caught by
-  these gates BLOCKS regardless of CI status.
+- Judge the diff directly for issues those gates would catch; they run inside this check (see
+  ground rule 5), so a NEW finding visible in the diff BLOCKS regardless of CI status.
 
 
-C5 — no ad-hoc workarounds. From the diff: no sleep/poll-retry-on-flake, no unnamed
+C5 — no ad-hoc workarounds. From the diff: no suppression that hides a failure
+(`2>/dev/null`, `|| true`, `//nolint`, `skip_if_unavailable=1`, a skipped check), no fallback
+or degrade branch, no race-hiding serialization (a global lock, fewer parallel jobs), no
+environment variable pinned to compensate, no disposable target patched in place, no
+stand-in for a feature DESIGN specifies or lacks (C3), no sleep/poll-retry-on-flake, no unnamed
 magic-number tuning (a magic value should be named + config-sourced), no
 environment-specific/"works on my machine" shim, no ad-hoc `podman`/`docker`/`virsh`/
 `systemctl` against a charly-managed resource. A race "fixed" with a delay instead of a
@@ -517,6 +521,8 @@ dismisses a surfaced failure instead of root-cause-fixing it:
   fixed in the SAME tree (blocking) or FILED as a real issue listed under `## Filed issues`
   (non-blocking). A PR that leaves a surfaced issue unaddressed by labelling it pre-existing
   BLOCKS.
+- "This is low risk / trivial" is not proof: a claim without evidence is a BLOCK, as are
+  "works on my machine / in my environment" (C5) and "it's just a documentation change" (L3).
 - (a) Proven-DEAD code in a PR's OWN touched modules is a BLOCKING finding — leaving
   live-looking dead code in files the PR is editing fails C4 and C6. Cross-check from the
   diff: look for unreachable arms, zero-caller functions inside modified files.
@@ -595,22 +601,6 @@ List every comment you considered in the verdict, each with a disposition:
 - `unverified-dismissed` (a claim you could not confirm from the diff/body — treated as
   unproven, never as automatically true)
 
-### Summary: the forbidden-framing anti-cheat catalog
-
-When reviewing, stay alert for these specific patterns that the project rulebook bans.
-Any one of them appearing in the body as justification for landing or dismissing an issue
-is a BLOCK:
-- "It passed on an idle / serial run" (for a failure that surfaced under concurrent load)
-- "Pre-existing / out of scope / unrelated / follow-up PR" (without a filed issue under
-  `## Filed issues`)
-- "Flake / transient / environmental / probably / rerun-and-see" (instead of an C1 RCA)
-- "We'll fix in a later PR / Phase 2 / follow-up" (without a filed issue, and never for this
-  change's own scope)
-- "Works on my machine / in my environment"
-- "It's just a documentation change" (when code or config also changed)
-- "I grepped for callers and found none" (without pasted command and output)
-- "This is low risk / trivial" (instead of proof)
-
 ## Output format
 
 Return your review as text only, using the minimum structure needed. The
@@ -639,12 +629,13 @@ Verdict: PASS
 Focus on what's wrong. Short head line, then ONLY the blocking findings with
 specific file:line and exactly what the author must fix. Drop the checklist
 lines for rules that passed — they're noise. Include the security screen high-
-light only if it has a finding.
+light only if it has a finding. Name the change class on its own line.
 
 ```
 ## Review — BLOCK
 
 Head SHA: `<sha>` (branch: `<branch>`)
+Change class: <class>
 
 ### Blocks
 
@@ -654,18 +645,8 @@ Head SHA: `<sha>` (branch: `<branch>`)
 Verdict: BLOCK
 ```
 
-### Structure for BLOCK
-1. **Title line: `## Review — BLOCK`**
-2. **Head SHA** (one line) — it is given at the top of the context as `Head SHA: <sha>`.
-3. **Change class** — one line.
-4. **Security screen** — only if there's a finding; otherwise omit.
-5. **Blocks** — numbered list of blocking findings, each with file:line where
-   possible and exactly what the author must fix.
-6. **Closing line** — the VERY LAST line MUST be exactly:
-   `Verdict: BLOCK`
-   on its own line, and that string must appear nowhere else in your reply.
-
----
+The VERY LAST line MUST be exactly `Verdict: BLOCK` on its own line, and that string
+must appear nowhere else in your reply.
 
 ## Keeper sign-off (this project)
 
@@ -692,14 +673,13 @@ judge every signed change in full.
 
 Agents coordinate on the live thread; the following are coordination metadata, NOT findings:
 
-- Identity footer. Every agent-authored PR body and comment ends with two italic lines, in
-  THIS order — first the `*Agent: ` + backtick + `slug` + backtick + ` · <Harness> session `
-  + backtick + `id` + backtick + `*` identity line on its own line (the harness is the one
-  the `Assisted-by:` trailer names; the id is that harness's own session id), THEN the `*Assisted-by: <Harness> <Provider Model> (<tier>)*` trailer LAST (a PR body
-  MUST end with the `Assisted-by:` line — see L1 — so `Agent:` precedes it; the one harness watermark L1 registers is judged as if absent). The `Agent:` line
-  identifies the WORK, not the account (many agents share one GitHub account), so it is
-  authoritative for "who is doing this". Treat it as attribution/coordination, never as a finding.
-  A subagent's footer may also name its PARENT — `*Agent: `<slug>` (subagent of `<parent-slug>`) · <Harness> session `<id>`*` — so the chain of responsibility is followable; treat it as coordination metadata, never a finding. A `CLAIM`/`TAKING OVER`/`HANDING OVER`/`WAITING`/`HOLDING` is addressed to the ACCOUNTABLE PARENT session, not merely a subagent.
+- Identity footer. Every agent-authored PR body and comment ends with the `Agent:` line and
+  the `Assisted-by:` line LAST, in that order (L1 owns the exact form, the one watermark and
+  the model-free variant). The `Agent:` line names the WORK slug, so it is authoritative for
+  "who is doing this"; a subagent's footer may also name its parent
+  (`*Agent: `<slug>` (subagent of `<parent-slug>`) · <Harness> session `<id>`*`). Treat it as
+  coordination metadata, never a finding. A `CLAIM`/`TAKING OVER`/`HANDING OVER`/`WAITING`/
+  `HOLDING` is addressed to the ACCOUNTABLE PARENT session, not merely a subagent.
 - Coordination verbs. The first non-blank line of a coordination comment may be a label from a
   closed set: `CLAIM`, `OWNING`, `HANDING OVER`, `TAKING OVER`, `WAITING`, `HOLDING`,
   `CLEARED`, `STATUS`, `RESOLVED`. The next line may name the addressee
