@@ -256,6 +256,12 @@ incident — check the body and diff for contradictions with the project ruleboo
   finding raised ON the PR is never filed away. The round's PR comment carries a fresh RCA
   that names the MISSED CONTROL (why the author's own pre-push gate did not catch it). A
   partial fix set, or a round with no such RCA, is a BLOCK.
+- **A later BLOCK is never discharged by an earlier PASS.** A PASS judges the one head it saw.
+  A BLOCK on a later head — a new push, a re-run, the merge queue's own `merge_group` check —
+  governs, and every one of its findings is fixed on that head or rebutted on its own evidence
+  before the next push. An earlier PASS on the same thread, whatever it said and whatever head
+  it named, is never an answer to a later BLOCK: a body, a comment or a round that offers the
+  old PASS as the disposition of a newer BLOCK is itself a BLOCK.
 - **The RCA is proved by C2.** A root cause the change acts on is proved by a working C2
   candidate. A body that presents an RCA as proved with no working candidate behind it BLOCKS.
 
