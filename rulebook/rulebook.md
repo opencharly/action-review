@@ -23,6 +23,8 @@ does not state. If you find a real gap, name it as a rulebook gap in a NON-block
 
 ## The context you were given (this is your ONLY source of PR state)
 The message contains, in order:
+- the WHOLE `DESIGN.md` from the umbrella's `main`, under a `### REFERENCE:` section — canonical
+  project text the change is judged against (the gate supplies it; the PR cannot), not PR state;
 - the PR body (`<pr_body>`);
 - EVERY changed file's full unified diff, each under a `### FILE: <path>` header carrying its
   status and ±counts;
@@ -283,8 +285,16 @@ no candidate works means the RCA is wrong and must be redone. From the body and 
 C3 — conform to DESIGN (the ratchet). `DESIGN.md` (normative, requirement ids
 `D-<AREA>-<n>`) and its schema `DESIGN.cue` define the target architecture, and C3 is
 CONFORMANCE. It fires TWICE: over the PLAN, once the C2 round has named its winner and
-before the first implementation edit, then over the DIFF before the push. From the body and
-the diff:
+before the first implementation edit, then over the DIFF before the push. From the REFERENCE,
+the body and the diff:
+- **The design is in the message, and it is the authority.** The context carries the WHOLE
+  `DESIGN.md` from the umbrella's `main` under a `### REFERENCE:` section (the gate supplies it;
+  a PR cannot). Read it in full before judging. For every CHANGED surface, locate the governing
+  `| D-<AREA>-<n> | … |` row in the REFERENCE, QUOTE that row verbatim, and judge the diff
+  against its sentence. The body's map is a CLAIM to verify against the REFERENCE, never evidence.
+  Never construct an id from a pattern: a D-id is valid only when its exact row is copied from
+  the REFERENCE, and a body row whose id or quoted sentence does not appear there is a false C3
+  claim — BLOCK.
 - The body's `## Rulebook compliance` carries a `### Plan conformance` map: one row per
   PLANNED CHANGE (a field, shape, kind, verb, capability, mechanism, dependency or config
   key, or an emitted artifact), each naming the DESIGN.md / DESIGN.cue / design/ requirement
