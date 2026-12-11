@@ -8,11 +8,13 @@ default:
 # THIS IS THE charly.yml THE RUNNERS ACTUALLY CHECK OUT (as `runner-config`). Every
 # AI_REVIEW_* value is declared here as a var: default at its CURRENTLY-USED
 # production value (except the API keys, which are secrets, never committed), and the
-# full review rulebook is set RIGHT HERE as AI_REVIEW_PROMPT — so the prompt actually
-# in force is OBVIOUS, not hidden in the org settings.
+# full review rulebook is `rulebook/rulebook.md` in this repo, which the gate loads as
+# AI_REVIEW_PROMPT — so the prompt actually in force is OBVIOUS, not hidden in the org
+# settings.
 #
 # The opencharly org GitHub settings OVERRIDE every value below: each AI_REVIEW_*
-# name is an org VARIABLE (AI_REVIEW_API_KEY is a SECRET), and the workflow forwards
+# name but AI_REVIEW_PROMPT is an org VARIABLE (AI_REVIEW_API_KEY is a SECRET; the
+# prompt is this repo's rulebook file), and the workflow forwards
 # each one to the runner as an environment variable. A SET org variable governs the
 # run — measured on this gate's own live run: `reasoning_effort="medium"` (the org
 # value) took effect while this contract declares `high`, and `attempt_timeout=18m0s`
@@ -28,8 +30,8 @@ default:
 # check id — and `node scripts/gen-rulebook.mjs` assembles them. The committed file is the
 # in-tree reading of the rulebook in force; `--check` (run by ci.yml on every PR) fails when
 # it is not the output of its own sources, so there is no copy to keep in step by discipline
-# (opencharly/opencharly#1376). The AI_REVIEW_PROMPT org variable remains the value the gate
-# forwards until the org workflow reads this file; that switch is its own change.
+# (opencharly/opencharly#1376). The org gate loads this file from its checkout of this repo
+# and exports it as AI_REVIEW_PROMPT; no org variable carries it.
 review-contract:
   candy:
     description: |
@@ -95,7 +97,7 @@ review-contract:
       - name: AI_REVIEW_SESSION_ID
         description: "Provider session affinity id (empty disables affinity)"
       - name: AI_REVIEW_PROMPT
-        description: "FULL review rulebook; REPLACES the engine's generic embedded default (the live value is the org variable of this name)"
+        description: "FULL review rulebook; REPLACES the engine's generic embedded default (the gate loads it from rulebook/rulebook.md)"
       - name: REVIEW_REPO
         description: "Optional owner/repo override (defaults to the triggering repository)"
       - name: GITHUB_TOKEN

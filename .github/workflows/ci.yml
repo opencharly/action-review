@@ -68,10 +68,9 @@ jobs:
             echo "::error::.github/workflows/ai-review.yml is retired (opencharly/opencharly#1382) but present — the org-required gate already reviews every PR"
             exit 1
           fi
-          # The canonical IN-TREE rulebook is rulebook/rulebook.md, generated from its sources.
-          # The gate still forwards the AI_REVIEW_PROMPT variable until the promotion leg lands.
-          # (the step below asserts it is the artifact of those sources). charly.yml carries
-          # no copy of the prompt any more, so there is nothing to keep in step here.
+          # The rulebook is rulebook/rulebook.md, generated from its sources (the step below
+          # asserts it is their artifact); the org gate loads this file as the engine's prompt,
+          # and charly.yml carries no copy of it.
           test -s rulebook/rulebook.md && echo RULEBOOK_OK
       # THE RULEBOOK IS A GENERATED ARTIFACT (opencharly/opencharly#1376). Its sources are
       # `rulebook/sources.txt` in force order; `--check` fails when the committed file is not

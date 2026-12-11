@@ -6,10 +6,10 @@ runs it is the org-required `charly/pr-validator` (`opencharly/.github`), on a s
 GitHub runner by default (self-hosted opt-in via `vars.REVIEW_RUNNER_LABEL`); this repo
 holds what that gate is configured from — `charly.yml`, the review contract — plus the
 optional self-hosted runner image. The rulebook's ONE in-tree reading is `rulebook/rulebook.md`,
-generated from the ordered sources in `rulebook/sources.txt`. The rulebook in force is the
-`AI_REVIEW_PROMPT` org variable, which the org gate forwards; the org's keeper sets it to
-this file after each merge here, so between a merge and that re-sync the variable is one
-revision behind.
+generated from the ordered sources in `rulebook/sources.txt`, and it is the rulebook in
+force: the org gate checks this repo out at `vars.REVIEW_CONFIG_REF` (default `main`) and
+loads that file as the engine's `AI_REVIEW_PROMPT`, so a merge here is in force on the next
+review, with no copy to keep in step.
 
 Canonical files:
 
@@ -56,9 +56,7 @@ skill projected) is recorded against `opencharly/opencharly#291`.
   deleted (`opencharly/opencharly#1382`). What stays here is the **contract** that gate
   and the self-hosted `review-runner` image are configured from (`AI_REVIEW_*` in
   `charly.yml`) and the environment/secret table in `docs/action-review.md`. The org gate
-  forwards the live org variable `AI_REVIEW_PROMPT`; the single in-tree reading of the
-  rulebook is `rulebook/rulebook.md`, and the org workflow reads that file instead once its
-  own change lands (`opencharly/.github#126`).
+  reads the rulebook from `rulebook/rulebook.md` in its checkout of this repo.
 
 ## Modify this repo
 
@@ -72,12 +70,10 @@ skill projected) is recorded against `opencharly/opencharly#291`.
   the ordered sources in `rulebook/sources.txt` (the protocol plus one file per check id).
   Edit a source, never the artifact; `--check` fails on any drift and ci.yml runs it on every
   PR, so a hand edit cannot ship a prompt the sources do not produce.
-- What the gate ENFORCES is the `AI_REVIEW_PROMPT` org variable. After a merge here it is one
-  revision behind this file until the org's keeper re-syncs it; do not describe the two as equal
-  without comparing them (`gh variable get AI_REVIEW_PROMPT --org opencharly`).
-- No copy of the org variable is kept in this repo: two copies kept equal by discipline
-  drift. `rulebook/rulebook.md` is the one in-tree artifact, and the org gate forwards the
-  variable set from it.
+- What the gate ENFORCES is `rulebook/rulebook.md` at the ref it checks out
+  (`vars.REVIEW_CONFIG_REF`, default `main`): a rulebook change is in force once it merges,
+  and the keeper serves another revision by pinning that variable to a branch or tag. No
+  copy of the rulebook exists outside this file.
 
 ## Landing
 
