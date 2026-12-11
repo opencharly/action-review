@@ -146,7 +146,7 @@ promises future work ("will test") BLOCKS. Require ALL of:
 - **The body's own attribution** — an AI-authored PR body MUST END with ONE of two forms,
   and either is a pass:
   - **the session footer**: the italicized `*Assisted-by: <Harness> <Provider Full Model
-    Name>*` line, in that exact form, LAST — the harness and the model, never a tier; or
+    Name>*` line, in that exact form, LAST; or
   - **HOP's trailer block**, whose whole form is this: the body's LAST paragraph is one
     `Field: value` line each, in this order — `From: <slug>`, `Harness: <harness>`,
     `Session: <session id>`, `Parent: <slug>` (only for a sub-agent), `Model: <provider full
@@ -207,9 +207,8 @@ hook/workflow vs cross-repo) and confirm the evidence matches that gate:
   touched path proves nothing) is a BLOCK — name the missing/incorrect beds.
 
 L3 — Attribution tier vs proof. The claimed tier — the `Confidence:` field of HOP's trailer
-block, or the body's *Attribution tier* where it ends with the session footer (an
-`Assisted-by:` names the harness and the model only, never a tier) — is JUSTIFIED by the
-pasted proof, never inflated — YOU set the ceiling independently, do not inherit the
+block, or the body's *Attribution tier* where it ends with the session footer — is JUSTIFIED
+by the pasted proof, never inflated — YOU set the ceiling independently, do not inherit the
 author's wording.
 - `fully tested and validated` requires the cutover's NEW/CHANGED code paths to have
   EXECUTED against the fresh rebuild (a change whose changed branch never ran live is at
