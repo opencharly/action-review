@@ -38,14 +38,15 @@ skill projected) is recorded against `opencharly/opencharly#291`.
 
 ## Build / validate / test
 
-- `.github/workflows/ci.yml` is the config gate, and it runs **ONE engine — the org pin**:
-  it installs the release `vars.CHARLY_VERSION` names (the same release the review gate
-  runs), asserts that release's binary reports the version the pin names, and then runs
-  `charly box validate` with **that** binary. It also asserts the retired `--plan`
+- `.github/workflows/ci.yml` is the config gate, and it runs **ONE engine — the one the review
+  gate runs**: the release a repo-scoped emergency `vars.CHARLY_VERSION` names when one is
+  set, and otherwise, in the normal state with the variable empty, the latest published
+  release — resolved exactly as the gate resolves it. It asserts that release's binary
+  reports the version its tag names, and then runs `charly box validate` with **that** binary. It also asserts the retired `--plan`
   mechanism is ABSENT (`review-plan.yml`, `prompt/validator.md`, and any
   `REVIEW_PLAN_PATH`/`REVIEW_PROMPT_PATH` in `charly.yml`), asserts the rulebook IS the
-  generated artifact of its sources, and lints the workflows with `actionlint`. So the pin the
-  review gate enforces is verified **and** is what validates the contract: a config gate
+  generated artifact of its sources, and lints the workflows with `actionlint`. So the engine
+  the review gate runs is verified **and** is what validates the contract: a config gate
   green for an engine no gate runs would prove nothing about the engine that reviews.
 - **This repo carries NO review workflow of its own.** The reviewer is the
   **org-required** `charly/pr-validator` (required check `validate / validate`, defined in
