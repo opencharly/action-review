@@ -10,9 +10,16 @@ permissions:
 
 jobs:
   validate-config:
-    runs-on: ubuntu-latest
+    # A FORK PR runs untrusted code and never lands on the fleet: the runners are long-lived
+    # and keep state between jobs.
+    runs-on: ${{ (github.event.pull_request.head.repo.fork == true) && 'ubuntu-latest' || (vars.CI_RUNNER_LABEL || 'opencharly-ubuntu') }}
     steps:
       - uses: actions/checkout@v5
+
+      # The fleet ships no Node toolchain of its own for the rulebook generator.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
       - name: Install the charly release the review gate runs, and verify it names the engine it publishes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -32,7 +39,7 @@ jobs:
             fi
             echo "no emergency pin: the latest release $CHARLY_VERSION, as the review gate resolves it"
           fi
-          P="$HOME/.local/charly-pin"; mkdir -p "$P/bin" "$P/plugins"
+          P="$RUNNER_TEMP/charly-pin"; mkdir -p "$P/bin" "$P/plugins"
           gh release download "$CHARLY_VERSION" --repo opencharly/charly \
             --pattern 'charly-linux-amd64' --pattern 'charly-plugins-linux-amd64.tar.gz' --dir "$P" --clobber
           mv "$P/charly-linux-amd64" "$P/bin/charly" && chmod +x "$P/bin/charly"
