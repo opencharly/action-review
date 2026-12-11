@@ -13,27 +13,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Install the org-pinned charly and verify the pin names the engine it publishes (opencharly/.github#162)
+      - name: Install the charly release the review gate runs, and verify it names the engine it publishes
         env:
           GH_TOKEN: ${{ github.token }}
           CHARLY_VERSION: ${{ vars.CHARLY_VERSION }}
         run: |
-          # ONE engine in this job: the org pin. The org-required review gate
-          # (opencharly/.github pr-validator.yml) refuses to run an unpublished engine — it
-          # enforces vars.CHARLY_VERSION and downloads exactly that release — so the config
-          # gate must validate the contract with the engine the gate RUNS, or it is green
-          # for an engine no gate ever runs (opencharly/.github#126, #162).
-          #
-          # This step used to install the LATEST release for `charly box validate` while only
-          # VERIFYING the pin here, because the pin of that day (v2026.271.0950) predated the
-          # config-stamp retirement (charly#754 / umbrella #340) and rejected this stamp-less
-          # contract. The pin has since advanced past that retirement, so the workaround is
-          # gone. Measured 2026-10-13 with the pinned release v2026.278.0912 on this tree:
-          #   charly box validate: OK — checked 5 candies, 7 distros, 7 builders; 0 warnings, 0 errors   (rc=0)
-          # The same pinned engine now runs `box validate` below.
+          # ONE engine in this job: the release the org-required review gate
+          # (opencharly/.github pr-validator.yml) runs. The gate resolves it the same way: a
+          # repo-scoped emergency vars.CHARLY_VERSION when one is set, and otherwise — the
+          # normal state, with the variable EMPTY — the LATEST published release. The config
+          # gate validates the contract with that engine, so it is never green for an engine no
+          # gate runs.
           if [ -z "${CHARLY_VERSION:-}" ]; then
-            echo "::error::vars.CHARLY_VERSION is unset or not visible to this repo — the review gate cannot enforce an engine pin"
-            exit 1
+            CHARLY_VERSION="$(gh release view --repo opencharly/charly --json tagName --jq .tagName)"
+            if [ -z "$CHARLY_VERSION" ]; then
+              echo "::error::the latest opencharly/charly release could not be resolved — the config gate cannot select the engine the review gate runs"
+              exit 1
+            fi
+            echo "no emergency pin: the latest release $CHARLY_VERSION, as the review gate resolves it"
           fi
           P="$HOME/.local/charly-pin"; mkdir -p "$P/bin" "$P/plugins"
           gh release download "$CHARLY_VERSION" --repo opencharly/charly \
@@ -44,12 +41,12 @@ jobs:
           echo "CHARLY_PLUGIN_DIR=$P/plugins" >> "$GITHUB_ENV"
           WANT="${CHARLY_VERSION#v}"
           GOT="$("$P/bin/charly" version | grep -oE '[0-9]{4}\.[0-9]{3}\.[0-9]{4}' | head -1 || true)"
-          echo "org pin $CHARLY_VERSION -> engine $GOT ($(sha256sum "$P/bin/charly" | cut -c1-12))"
+          echo "release $CHARLY_VERSION -> engine $GOT ($(sha256sum "$P/bin/charly" | cut -c1-12))"
           if [ "$GOT" != "$WANT" ]; then
-            echo "::error::the pinned release $CHARLY_VERSION reports engine '$GOT' — the pin does not name the engine it installs"
+            echo "::error::the release $CHARLY_VERSION reports engine '$GOT' — the tag does not name the engine it installs"
             exit 1
           fi
-      - name: config gates (the org-pinned engine)
+      - name: config gates (the engine the review gate runs)
         run: |
           echo "config gate engine: $(charly version | grep -oE '[0-9]{4}\.[0-9]{3}\.[0-9]{4}' | head -1)"
           charly box validate
