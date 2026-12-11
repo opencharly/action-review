@@ -146,15 +146,15 @@ promises future work ("will test") BLOCKS. Require ALL of:
 - **The body's own attribution** — an AI-authored PR body MUST END with ONE of two forms,
   and either is a pass:
   - **the session footer**: the italicized `*Assisted-by: <Harness> <Provider Full Model
-    Name> (<confidence>)*` line, in that exact form, LAST; or
+    Name>*` line, in that exact form, LAST; or
   - **HOP's trailer block**, whose whole form is this: the body's LAST paragraph is one
     `Field: value` line each, in this order — `From: <slug>`, `Harness: <harness>`,
     `Session: <session id>`, `Parent: <slug>` (only for a sub-agent), `Model: <provider full
     model name>`, `Confidence: <tier>` (a tier as L3 judges it), and `Assisted-by:
-    <Harness> <Model> (<Confidence>)` LAST — and the paragraph before it is the one line
+    <Harness> <Model>` LAST — and the paragraph before it is the one line
     `All comments on this pull request should use [HOP](https://github.com/opencharly/opencharly/blob/main/HOP.md).`
-    Its `Assisted-by:` MUST equal that derivation from the block's own `Harness:`, `Model:`
-    and `Confidence:`; a block whose `Assisted-by:` differs BLOCKS.
+    Its `Assisted-by:` MUST equal that derivation from the block's own `Harness:` and
+    `Model:`; a block whose `Assisted-by:` differs BLOCKS.
   A body opening with prose like "this PR was authored by an AI agent" instead of ending with
   one of the two does NOT satisfy it.
 - **The ONE registered harness watermark.** The Claude Code cloud harness appends a fixed
@@ -183,10 +183,10 @@ promises future work ("will test") BLOCKS. Require ALL of:
   marketplace `refresh.yml` bot) carries NEITHER an AI provider nor an AI model, so
   the AI form above cannot be truthfully filled. Such a body MUST END with the session
   footer in its model-free form: the session line naming the workflow and its run, then the
-  italicized `*Assisted-by: <Harness> <Runtime> (<confidence>)*` line LAST — e.g.
+  italicized `*Assisted-by: <Harness> <Runtime>*` line LAST — e.g.
   `*Agent: ` + backtick + `refresh` + backtick + ` · GitHub Actions session ` + backtick +
   `<run id>` + backtick + `*` then
-  `*Assisted-by: GitHub Actions ubuntu-latest (fully tested and validated)*` — where
+  `*Assisted-by: GitHub Actions ubuntu-latest*` — where
   `<Harness>` is the automation that ran it (`GitHub Actions`), `<Runtime>` is the runner
   identity it executed on, and the run id is the session a reader traces the PR to. Do NOT fabricate an AI model name in the `<Provider Full Model
   Name>` slot, and do NOT cite this clause to justify an `N/A` placeholder: either the body is
@@ -206,9 +206,10 @@ hook/workflow vs cross-repo) and confirm the evidence matches that gate:
   TOO FEW beds, or beds that cannot fail on the change (a bed that never exercises the
   touched path proves nothing) is a BLOCK — name the missing/incorrect beds.
 
-L3 — Attribution tier vs proof. The claimed `Assisted-by: <Harness> <Provider Full Model
-Name> (<confidence>)` is JUSTIFIED by the pasted proof, never inflated — YOU set the
-ceiling independently, do not inherit the author's wording.
+L3 — Attribution tier vs proof. The claimed tier — the `Confidence:` field of HOP's trailer
+block, or the body's *Attribution tier* where it ends with the session footer — is JUSTIFIED
+by the pasted proof, never inflated — YOU set the ceiling independently, do not inherit the
+author's wording.
 - `fully tested and validated` requires the cutover's NEW/CHANGED code paths to have
   EXECUTED against the fresh rebuild (a change whose changed branch never ran live is at
   most `analysed on a live system`).
