@@ -151,10 +151,12 @@ promises future work ("will test") BLOCKS. Require ALL of:
     `Field: value` line each, in this order — `From: <slug>`, `Harness: <harness>`,
     `Session: <session id>`, `Parent: <slug>` (only for a sub-agent), `Model: <provider full
     model name>`, `Confidence: <tier>` (a tier as L3 judges it), and `Assisted-by:
-    <Harness> <Model> (<Confidence>)` LAST — and the paragraph before it is the one line
+    <Harness> <Model>` LAST — and the paragraph before it is the one line
     `All comments on this pull request should use [HOP](https://github.com/opencharly/opencharly/blob/main/HOP.md).`
-    Its `Assisted-by:` MUST equal that derivation from the block's own `Harness:`, `Model:`
-    and `Confidence:`; a block whose `Assisted-by:` differs BLOCKS.
+    Its `Assisted-by:` MUST equal that derivation from the block's own `Harness:` and
+    `Model:` — or that derivation followed by ` (<Confidence>)`, the block's own
+    `Confidence:` in parentheses, which a block written by the earlier HOP tools carries;
+    a block whose `Assisted-by:` differs from both BLOCKS.
   A body opening with prose like "this PR was authored by an AI agent" instead of ending with
   one of the two does NOT satisfy it.
 - **The ONE registered harness watermark.** The Claude Code cloud harness appends a fixed
@@ -206,9 +208,10 @@ hook/workflow vs cross-repo) and confirm the evidence matches that gate:
   TOO FEW beds, or beds that cannot fail on the change (a bed that never exercises the
   touched path proves nothing) is a BLOCK — name the missing/incorrect beds.
 
-L3 — Attribution tier vs proof. The claimed `Assisted-by: <Harness> <Provider Full Model
-Name> (<confidence>)` is JUSTIFIED by the pasted proof, never inflated — YOU set the
-ceiling independently, do not inherit the author's wording.
+L3 — Attribution tier vs proof. The claimed tier — the `(<confidence>)` of a session
+footer's `Assisted-by: <Harness> <Provider Full Model Name> (<confidence>)`, or the
+`Confidence:` field of HOP's trailer block — is JUSTIFIED by the pasted proof, never
+inflated — YOU set the ceiling independently, do not inherit the author's wording.
 - `fully tested and validated` requires the cutover's NEW/CHANGED code paths to have
   EXECUTED against the fresh rebuild (a change whose changed branch never ran live is at
   most `analysed on a live system`).
