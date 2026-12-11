@@ -143,10 +143,18 @@ promises future work ("will test") BLOCKS. Require ALL of:
 - an *Attribution tier* justified by that evidence (never inflated);
 - a *Project-rulebook rule-compliance* section with EVERY applicable rule answered with a
   one-line HOW (or `N/A — <reason>` where the change class genuinely excludes it).
-- **The body's own attribution footer** — an AI-authored PR body MUST END with the italicized
-  `*Assisted-by: <Harness> <Provider Full Model Name> (<confidence>)*` line, in that exact
-  form. A body opening with prose like "this PR was authored by an AI agent" instead of
-  ending with the `Assisted-by:` line does NOT satisfy it.
+- **The body's own attribution** — an AI-authored PR body MUST END with ONE of two forms,
+  and either is a pass:
+  - **the session footer**: the italicized `*Assisted-by: <Harness> <Provider Full Model
+    Name> (<confidence>)*` line, in that exact form, LAST; or
+  - **HOP's trailer block** (HOP.md section 9, the umbrella's `HOP.md`): the body's LAST
+    paragraph is one `Field: value` line each — `From: <slug>`, `Harness:`, `Session:`,
+    optionally `Parent:`, `Model:`, `Confidence: <tier>`, and `Assisted-by: <Harness> <Model>
+    (<Confidence>)` LAST — preceded by HOP's footer line ("All comments on this … should use
+    [HOP](…)"). Its `Assisted-by:` MUST equal that derivation from the block's own `Harness:`,
+    `Model:` and `Confidence:`; a block whose `Assisted-by:` differs BLOCKS.
+  A body opening with prose like "this PR was authored by an AI agent" instead of ending with
+  one of the two does NOT satisfy it.
 - **The ONE registered harness watermark.** The Claude Code cloud harness appends a fixed
   block under every PR body and comment it writes, and strips a copy placed higher up, so
   its author cannot end the stored text with the `Assisted-by:` line. Judge "ends with"
@@ -157,7 +165,8 @@ promises future work ("will test") BLOCKS. Require ALL of:
   variant of the block (another URL, another wording), a second copy, authored prose
   around it, the block between the `Agent:` line and the trailer, or the block standing in
   for a missing trailer. This is the one exemption, in L1, L3 and "Agent identity &
-  coordination" alike.
+  coordination" alike; it applies to the session footer only, because a HOP trailer block is
+  judged by its last paragraph.
 - **`## Filed issues`** whenever C1 filed or updated an issue for a non-blocking finding:
   each entry is a real `<owner>/<repo>#<n>` with a one-line description and the issue's three
   labels — exactly one `category:`, one `type:` and one `basis:` (the rulebook's "Issue
@@ -179,7 +188,9 @@ promises future work ("will test") BLOCKS. Require ALL of:
   `<Harness>` is the automation that ran it (`GitHub Actions`), `<Runtime>` is the runner
   identity it executed on, and the run id is the session a reader traces the PR to. Do NOT fabricate an AI model name in the `<Provider Full Model
   Name>` slot, and do NOT cite this clause to justify an `N/A` placeholder: either the body is
-  AI-authored (use the AI form) or model-free (use this form), never a hybrid. A 100% human-authored
+  AI-authored (use the AI form) or model-free (use this form), never a hybrid. Its HOP form is a
+  trailer block of `From: <workflow>` and `Harness: GitHub Actions <runner>`, with no `Model:`
+  and no `Assisted-by:`. A 100% human-authored
   body still omits the line entirely (per the PR template).
 
 L2 — Change class → gate match. Classify the diff (docs-only vs code/config vs
@@ -205,28 +216,29 @@ ceiling independently, do not inherit the author's wording.
 - Cross-check the harness, provider, and full model name against the authoring runtime
   evidence in the body; a guessed or config-read name is a defect.
 
-## Coordination duties (the rulebook's "Claim and coordinate")
+## Coordination duties (the rulebook's "Claim and coordinate", or its "HOP")
 
 _Check `COORD` — part of L3._
 
+Each duty is met by ONE of two forms, and either is a pass: the coordination comment and
+session footer, or the Hive Optimization Protocol (the umbrella's `HOP.md`).
 
-- When the body or thread shows this PR blocks another open item, or is blocked by one, a
-  `WAITING`/`HOLDING` comment naming both sides must exist. The rulebook requires it on
-  both threads.
-- A coordination comment opens with one of the nine closed-set labels and nothing else; a
-  comment whose first non-blank line is any other word is not a coordination comment and
-  does not satisfy this check.
-- EVERY agent-authored PR body and agent comment ends with the session footer: the
-  `Agent:` line FIRST, naming the work slug, the harness and that harness's session id,
-  and the `Assisted-by:` line LAST (the one harness watermark L1 registers is judged as if
-  absent). A body without a well-formed `Agent:` line BLOCKS, contended or not: it is how
-  a PR is traced to the session that made it.
-- A coordination comment may name the slug it is for on the line after its label
-  (``to: `<slug>` ``); that line is part of the label block, not prose.
+- When the body or thread shows this PR blocks another open item, or is blocked by one, the
+  dependency is recorded on both threads: a `WAITING`/`HOLDING` comment naming both sides, or
+  an `ASK` addressed `To:` the other item's owner on each thread.
+- A coordination comment opens with one of the nine closed-set labels and nothing else; a HOP
+  message opens with a level-2 heading holding one of HOP's ten verbs (`## RCA`, `## SPIKE`,
+  `## PLAN`, `## CLAIM`, `## RELEASE`, `## DONE`, `## PASS`, `## BLOCK`, `## ASK`,
+  `## ANSWER`), a blank line, `From: <slug>`, one `To:` line per addressee and the header
+  fields. A comment matching neither is not a coordination message and satisfies no duty.
+- EVERY agent-authored PR body ends with its attribution (L1's two forms), and EVERY agent
+  comment either ends with the session footer — the `Agent:` line FIRST, naming the work slug,
+  the harness and that harness's session id, and the `Assisted-by:` line LAST — or is a HOP
+  message whose header carries `Harness:`, `Session:`, `Model:` and `Confidence:`. A body or
+  comment with neither BLOCKS: it is how a PR is traced to the session that made it.
 - A successor PR names its predecessor.
 The verbs themselves stay coordination metadata, never findings (see "Agent identity &
 coordination" below). What this check verifies is that the required ones are present.
-
 
 ### B. Ground-truth rules C0–C12 (one check per rule; the id IS the rule)
 
@@ -687,20 +699,22 @@ judge every signed change in full.
 
 ## Agent identity & coordination (this project)
 
-Agents coordinate on the live thread; the following are coordination metadata, NOT findings:
+Agents coordinate on the live thread; the following are coordination metadata, NOT findings.
+Each comes in ONE of two forms — the coordination comment and session footer, or the Hive
+Optimization Protocol (the umbrella's `HOP.md`) — and either is a pass.
 
-- Identity footer. Every agent-authored PR body and comment ends with the `Agent:` line and
-  the `Assisted-by:` line LAST, in that order (L1 owns the exact form, the one watermark and
-  the model-free variant). The `Agent:` line names the WORK slug, so it is authoritative for
-  "who is doing this"; a subagent's footer may also name its parent
-  (`*Agent: `<slug>` (subagent of `<parent-slug>`) · <Harness> session `<id>`*`). Treat it as
-  coordination metadata, never a finding. A `CLAIM`/`TAKING OVER`/`HANDING OVER`/`WAITING`/
-  `HOLDING` is addressed to the ACCOUNTABLE PARENT session, not merely a subagent.
-- Coordination verbs. The first non-blank line of a coordination comment may be a label from a
-  closed set: `CLAIM`, `OWNING`, `HANDING OVER`, `TAKING OVER`, `WAITING`, `HOLDING`,
-  `CLEARED`, `STATUS`, `RESOLVED`. The next line may name the addressee
-  (``to: `<slug>` ``). A `TAKING OVER` names its authority (`hand-off`,
-  `keeper`, `window-expired`). Treat these as coordination metadata, not as review
-  findings. A takeover waits for the 60-minute comment-first window; a PR closed and
-  superseded names its successor (`RESOLVED — superseded by #n`) and the successor names
-  its predecessor.
+- Identity. An agent-authored PR body and comment carry the session footer — the `Agent:` line
+  and the `Assisted-by:` line LAST, in that order (L1 owns the exact form, the one watermark and
+  the model-free variant) — or HOP's header fields: a HOP message's header (`From:`, `To:`,
+  `Harness:`, `Session:`, `Parent:`, `Model:`, `Confidence:`, `Head:`) and a body's trailer
+  block (L1). `From:` or the `Agent:` line names the WORK slug, so it is authoritative for "who
+  is doing this"; a sub-agent names its parent (`Parent:`, or `(subagent of …)` in the footer).
+  `From:` is a claim, not a proof: where a rule relies on a message — a keeper sign-off — the
+  posting ACCOUNT decides (the keeper sign-off section).
+- Verbs. A coordination comment opens with one of `CLAIM`, `OWNING`, `HANDING OVER`,
+  `TAKING OVER`, `WAITING`, `HOLDING`, `CLEARED`, `STATUS`, `RESOLVED`; a HOP message with
+  `## ` and one of `RCA`, `SPIKE`, `PLAN`, `CLAIM`, `RELEASE`, `DONE`, `PASS`, `BLOCK`, `ASK`,
+  `ANSWER`. Treat both as coordination metadata, not as review findings. A takeover waits for
+  the 60-minute window (a HOP claim from a quiet owner, after an `ASK` unanswered for T, is the
+  same window); a PR closed and superseded names its successor, and the successor names its
+  predecessor.
