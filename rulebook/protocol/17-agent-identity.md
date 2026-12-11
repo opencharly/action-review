@@ -9,7 +9,7 @@ Agents coordinate on the live thread; the following are coordination metadata, N
   (`*Agent: `<slug>` (subagent of `<parent-slug>`) · <Harness> session `<id>`*`). Treat it as
   coordination metadata, never a finding. A `CLAIM`/`TAKING OVER`/`HANDING OVER`/`WAITING`/
   `HOLDING` is addressed to the ACCOUNTABLE PARENT session, not merely a subagent. HOP's form
-  is equally valid (the umbrella's `HOP.md`): a HOP message's header and a body's trailer block
+  is equally valid, and its whole form is this: a HOP message's header and a body's trailer block
   carry `From:` (the WORK slug), `Harness:`, `Session:`, `Model:`, `Confidence:`, and
   `Parent:` for a sub-agent; `From:` is a claim, not a proof, so where a rule relies on a
   message — a keeper sign-off — the posting ACCOUNT decides.

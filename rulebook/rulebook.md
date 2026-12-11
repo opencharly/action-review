@@ -147,12 +147,14 @@ promises future work ("will test") BLOCKS. Require ALL of:
   and either is a pass:
   - **the session footer**: the italicized `*Assisted-by: <Harness> <Provider Full Model
     Name> (<confidence>)*` line, in that exact form, LAST; or
-  - **HOP's trailer block** (HOP.md section 9, the umbrella's `HOP.md`): the body's LAST
-    paragraph is one `Field: value` line each — `From: <slug>`, `Harness:`, `Session:`,
-    optionally `Parent:`, `Model:`, `Confidence: <tier>`, and `Assisted-by: <Harness> <Model>
-    (<Confidence>)` LAST — preceded by HOP's footer line ("All comments on this … should use
-    [HOP](…)"). Its `Assisted-by:` MUST equal that derivation from the block's own `Harness:`,
-    `Model:` and `Confidence:`; a block whose `Assisted-by:` differs BLOCKS.
+  - **HOP's trailer block**, whose whole form is this: the body's LAST paragraph is one
+    `Field: value` line each, in this order — `From: <slug>`, `Harness: <harness>`,
+    `Session: <session id>`, `Parent: <slug>` (only for a sub-agent), `Model: <provider full
+    model name>`, `Confidence: <tier>` (a tier as L3 judges it), and `Assisted-by:
+    <Harness> <Model> (<Confidence>)` LAST — and the paragraph before it is the one line
+    `All comments on this pull request should use [HOP](https://github.com/opencharly/opencharly/blob/main/HOP.md).`
+    Its `Assisted-by:` MUST equal that derivation from the block's own `Harness:`, `Model:`
+    and `Confidence:`; a block whose `Assisted-by:` differs BLOCKS.
   A body opening with prose like "this PR was authored by an AI agent" instead of ending with
   one of the two does NOT satisfy it.
 - **The ONE registered harness watermark.** The Claude Code cloud harness appends a fixed
@@ -226,7 +228,7 @@ _Check `COORD` — part of L3._
   addressed `To:` the other item's owner. The rulebook requires it on both threads.
 - A coordination comment opens with one of the nine closed-set labels and nothing else; a
   comment whose first non-blank line is any other word is not a coordination comment and
-  does not satisfy this check — except a HOP message (the umbrella's `HOP.md`): a level-2
+  does not satisfy this check — except a HOP message, whose whole form is this: a level-2
   heading holding one of HOP's ten verbs (`## RCA`, `## SPIKE`, `## PLAN`, `## CLAIM`,
   `## RELEASE`, `## DONE`, `## PASS`, `## BLOCK`, `## ASK`, `## ANSWER`), a blank line,
   `From: <slug>`, one `To:` line per addressee and the header fields, which satisfies it too.
@@ -713,7 +715,7 @@ Agents coordinate on the live thread; the following are coordination metadata, N
   (`*Agent: `<slug>` (subagent of `<parent-slug>`) · <Harness> session `<id>`*`). Treat it as
   coordination metadata, never a finding. A `CLAIM`/`TAKING OVER`/`HANDING OVER`/`WAITING`/
   `HOLDING` is addressed to the ACCOUNTABLE PARENT session, not merely a subagent. HOP's form
-  is equally valid (the umbrella's `HOP.md`): a HOP message's header and a body's trailer block
+  is equally valid, and its whole form is this: a HOP message's header and a body's trailer block
   carry `From:` (the WORK slug), `Harness:`, `Session:`, `Model:`, `Confidence:`, and
   `Parent:` for a sub-agent; `From:` is a claim, not a proof, so where a rule relies on a
   message — a keeper sign-off — the posting ACCOUNT decides.
