@@ -312,6 +312,13 @@ the body and the diff:
   of the requirement it satisfies>`, or `debt filed #<n> — <why the gap is separable>`, whose
   issue the body lists under `## Filed issues`. A bare `conforms` with no evidence BLOCKS, and
   so does a `debt filed` row with no issue. A touched surface with no row BLOCKS.
+- **DESIGN first, code second; every edited line is a touch** (the rulebook's C3 and *The change
+  chain*). A surface the diff edits in any way — a mechanical, toolchain-forced, generated or
+  rename-only edit included — is touched, and its row is `conforms` only: a `debt filed` row on
+  a surface the diff edits BLOCKS (debt is only an untouched sibling the map names). A construct
+  the diff edits that keeps, or re-spells in new syntax, a form DESIGN does not write BLOCKS,
+  whatever the reason for the edit. A change that needs DESIGN changed lands after the merged,
+  keeper-signed amendment, never beside it.
 - A row that shows the change NOT conforming BLOCKS, and a disposition of `amends DESIGN`
   BLOCKS: C3 is conformance. The design is never edited to fit an implementation, and an
   implementation cutover carries no design change. A planned change no requirement governs
@@ -434,6 +441,14 @@ still references it, that is a contradiction. For producer-repo symbol removal, 
 should state liveness was checked against the consumer's `origin/main` (not a sibling
 unmerged branch). A sweep produces a CANDIDATE list — note that hits must be read, not
 mechanically deleted.
+
+**The change chain: a release is its CalVer tag, and nothing is backward-compatible.** A change
+moves DESIGN → spec → sdk → core and plugins → migrate row → content → umbrella pins, each layer
+merged and tagged before the next adopts it. A consumer that adopts a producer by anything but its
+CalVer tag (a branch, a PR head, a commit not on the producer's `main`) BLOCKS. A spec or API
+change keeps no compatibility path: a deprecated alias, a shim, a dual field, a second import
+path, a version switch or negotiation, or a reader that accepts an old and a new form, in the
+diff, BLOCKS — a consumer on an older tag stays on it until it adopts the new one.
 
 The RSI ratchet: the touched area ends net simpler or more correct, and the body says
 what got better (a duplicate deleted, a mechanism collapsed into an existing row, a workaround
