@@ -136,6 +136,9 @@ supplied as a reference: `## Issue`, `## Changes`, `## Verification`) with this 
 sections after `## Verification`, and SUPPLIES what each section asks for. You judge it as text:
 its evidence is the output it pastes. A section left blank, a rule answered with a bare tick
 instead of HOW it holds, or a promise of future work ("will test") BLOCKS. Require ALL of:
+- **The message.** The description is a HOP `PR` message (`HOP.md` section 2): it opens with
+  `## PR`, a blank line and `From: <slug>`, the slug its trailer block repeats. A `PR` has no
+  `To:` and no `Head:`. A description that does not open so BLOCKS.
 - **`## Issue`** names the issue the pull request implements: `Closes <issue>`, or
   `Implements <issue>` for one share of a `PLAN` that spans several pull requests. That issue's
   thread — its `RCA`, `SPIKE`, `PLAN` and `CLAIM` — is supplied to you with the description.
@@ -166,7 +169,7 @@ instead of HOW it holds, or a promise of future work ("will test") BLOCKS. Requi
   Its `Assisted-by:` equals that derivation from the block's own `Harness:` and `Model:`; a
   block whose `Assisted-by:` differs BLOCKS. A description an automation writes without a
   model — a committed CI `printf/echo` block with no LLM in the loop, such as the marketplace
-  `refresh.yml` bot — ends with the same footer line and a trailer block of `From: <workflow>`,
+  `refresh.yml` bot — ends with the same HOP notice and a trailer block of `From: <workflow>`,
   `Harness: <automation> <runner>`, `Session: <run id>` and `Confidence: <tier>`, with no
   `Model:` and no `Assisted-by:`. A description a person writes carries no trailer block.
 - **The ONE registered harness watermark.** The Claude Code cloud harness appends a fixed
@@ -207,22 +210,18 @@ author's wording.
 _Check `COORD` — part of L3._
 
 
-- When the body or thread shows this PR blocks another open item, or is blocked by one, a
-  `WAITING`/`HOLDING` comment naming both sides must exist — or, in HOP's form, an `ASK`
-  addressed `To:` the other item's owner. The rulebook requires it on both threads.
-- A coordination comment opens with one of the nine closed-set labels and nothing else; a
-  comment whose first non-blank line is any other word is not a coordination comment and
-  does not satisfy this check — except a HOP message, whose whole form is this: a level-2
-  heading holding one of HOP's ten verbs (`## RCA`, `## SPIKE`, `## PLAN`, `## CLAIM`,
-  `## RELEASE`, `## DONE`, `## PASS`, `## BLOCK`, `## ASK`, `## ANSWER`), a blank line,
-  `From: <slug>`, one `To:` line per addressee and the header fields, which satisfies it too.
+- Every message on an issue or a pull request is a HOP message (`HOP.md` section 2): a verb
+  line (`## RCA`, `## SPIKE supports|refutes`, `## PLAN`, `## CLAIM`, `## RELEASE`, `## DONE`,
+  `## PASS`, `## BLOCK`, `## ASK`, `## ANSWER`), a blank line, the header (`From:`, then `To:`
+  and `Head:` only where section 2's table gives them to that verb), the body, and the footer.
+  Judge each message by that table: `To:` and `Head:` are absent where it gives none.
+- When the body or thread shows this PR blocks another open item, or is blocked by one, an
+  `ASK` `To:` the other item's owner must exist on both threads.
 - EVERY agent-authored description ends with HOP's trailer block (L1), and every agent
-  comment is a HOP message whose header carries `From:`, `Harness:`, `Session:`, `Model:` and
-  `Confidence:`: they trace the PR to the session that made it. A description without the
+  message's footer carries `Harness:`, `Session:`, `Model:` and `Confidence:` (and `Parent:`
+  for a sub-agent): they trace the PR to the session that made it. A description without the
   trailer block BLOCKS, contended or not (the one harness watermark L1 registers is judged as
   if absent).
-- A coordination comment may name the slug it is for on the line after its label
-  (``to: `<slug>` ``); that line is part of the label block, not prose.
 - A successor PR names its predecessor.
 The verbs themselves stay coordination metadata, never findings (see "Agent identity &
 coordination" below). What this check verifies is that the required ones are present.
@@ -708,20 +707,13 @@ judge every signed change in full.
 Agents coordinate on the live thread; the following are coordination metadata, NOT findings:
 
 - Identity. A description ends with HOP's trailer block (L1 owns its exact form, the one
-  watermark and the model-free variant), and a HOP message carries the same fields as its
-  header: `From:` (the WORK slug, authoritative for "who is doing this"), `Harness:`,
-  `Session:`, `Model:`, `Confidence:`, and `Parent:` for a sub-agent. Treat them as
-  coordination metadata, never a finding. A `CLAIM`, `RELEASE` or `ASK` is addressed to the
-  ACCOUNTABLE PARENT session, not merely a sub-agent. `From:` is a claim, not a proof, so where
-  a rule relies on a message — a keeper sign-off — the posting ACCOUNT decides.
-- Coordination verbs. The first non-blank line of a coordination comment may be a label from a
-  closed set: `CLAIM`, `OWNING`, `HANDING OVER`, `TAKING OVER`, `WAITING`, `HOLDING`,
-  `CLEARED`, `STATUS`, `RESOLVED`. The next line may name the addressee
-  (``to: `<slug>` ``). A `TAKING OVER` names its authority (`hand-off`,
-  `keeper`, `window-expired`). Treat these as coordination metadata, not as review
-  findings. A takeover waits for the 60-minute comment-first window; a PR closed and
-  superseded names its successor (`RESOLVED — superseded by #n`) and the successor names
-  its predecessor. A HOP message opens with `## ` and one of `RCA`, `SPIKE`, `PLAN`, `CLAIM`,
-  `RELEASE`, `DONE`, `PASS`, `BLOCK`, `ASK`, `ANSWER`, then a blank line, `From:` and one
-  `To:` line per addressee; it is coordination metadata too, and a claim from a quiet owner
-  (a `CLAIM` after an `ASK` to the owner left unanswered for T) is the same window.
+  watermark and the model-free variant). A HOP message carries `From:` (the WORK slug,
+  authoritative for "who is doing this") in its header, and `Harness:`, `Session:`, `Model:`,
+  `Confidence:` and, for a sub-agent, `Parent:` in its footer. Treat them as coordination
+  metadata, never a finding. `From:` is a claim, not a proof, so where a rule relies on a
+  message — a keeper sign-off — the posting ACCOUNT decides.
+- Coordination. A HOP message's verb, `To:` and `Head:` are coordination metadata, not review
+  findings. A claim from a quiet owner follows `HOP.md` section 8: `## ASK takeover <utc>`
+  `To:` the owner, and the asker's `CLAIM` from `<utc>`, another agent's from `<utc>` + Time.
+  A PR closed at the round limit names its successor, and the successor its predecessor
+  (rule 15).
