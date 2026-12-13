@@ -325,11 +325,14 @@ the body and the diff:
   exception, and never a design edit.
 - **The one-line form.** A diff that touches nothing a DESIGN requirement governs states
   `No DESIGN-governed surface — <reason>` in place of rows, the form `/charly-internals:design`
-  states; the reason names what the diff is. Code is governed by the D-CODE rows
-  (D-CODE-1, D-CODE-4, D-CODE-5) wherever it lives, so a diff that adds or changes code —
-  tooling included — has rows for those; the one-line form fits prose, data and
-  configuration that no D-id names. A one-line form over a diff that touches a governed
-  surface BLOCKS.
+  states; the reason names what the diff is. A code diff that changes no document, message,
+  name or guarantee DESIGN states takes this form; how code is written is judged by the C1–C12
+  checks, not by a design row. A one-line form over a diff that touches a governed surface
+  BLOCKS.
+- **DESIGN states the wireframe and the schema only.** A diff to `DESIGN.md`, `DESIGN.cue` or
+  `design/` that adds a sentence to the design prescribing how a module is built (a package, a
+  library, a code rule, a generator, a script, a gate, a test) BLOCKS: it belongs in the
+  rulebook or a skill.
 - The map must agree with the DIFF. A map saying no DESIGN-governed surface over a diff that
   changes `DESIGN.md`/`DESIGN.cue`/`design/` BLOCKS, and so does a conformance map published
   beside a diff that edits the design it claims to conform to.
