@@ -163,7 +163,7 @@ instead of HOW it holds, or a promise of future work ("will test") BLOCKS. Requi
 - **The trailer block.** A description an agent writes ENDS with HOP's trailer block: its LAST
   paragraph is one `Field: value` line each, in this order — `From: <slug>`,
   `Harness: <harness>`, `Session: <session id>`, `Parent: <slug>` (only for a sub-agent),
-  `Model: <provider full model name>`, `Confidence: <tier>` (a tier as L3 judges it), and
+  `Model: <provider full model name>` (or the one registered disclosure L3 names), `Confidence: <tier>` (a tier as L3 judges it), and
   `Assisted-by: <Harness> <Model>` LAST — and the paragraph before it is the one line
   `All comments on this pull request should use [HOP](https://github.com/opencharly/opencharly/blob/main/HOP.md).`
   Its `Assisted-by:` equals that derivation from the block's own `Harness:` and `Model:`; a
@@ -204,6 +204,11 @@ author's wording.
 - `syntax check only` / `theoretical suggestion` must NOT ship — block if claimed.
 - Cross-check the harness, provider, and full model name against the authoring runtime
   evidence in the body; a guessed or config-read name is a defect.
+- **The one registered disclosure** (the rulebook's "Charly's profile"): `Harness: ChatGPT Dot`
+  with `Model: OpenAI (model not disclosed)` is accepted when the author model is not exposed,
+  and only that pair. The same `Model:` on another harness BLOCKS, as does a model name guessed
+  for the registered harness when the body shows none exposed, or a record that drops the
+  `Model:` line. An exposed author model must be recorded exactly.
 
 ## Coordination duties (the rulebook's "Claim and coordinate", or its "HOP")
 
