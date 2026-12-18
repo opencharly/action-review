@@ -2,8 +2,8 @@
 
 Agents coordinate on the live thread; the following are coordination metadata, NOT findings:
 
-- Identity. A description ends with HOP's trailer block (L1 owns its exact form, the one
-  watermark and the model-free variant). A HOP message carries `From:` (the WORK slug,
+- Identity. A description ends with HOP's trailer block, whose form is decided before you
+  ("Decided before you"). A HOP message carries `From:` (the WORK slug,
   authoritative for "who is doing this") in its header, and `Harness:`, `Session:`, `Model:`,
   `Confidence:` and, for a sub-agent, `Parent:` in its footer. Treat them as coordination
   metadata, never a finding. `From:` is a claim, not a proof, so where a rule relies on a

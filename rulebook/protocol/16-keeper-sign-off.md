@@ -1,5 +1,9 @@
 ## Keeper sign-off (this project)
 
+Whether a guarded change carries the keeper's sign-off on this head is decided before you
+("Decided before you"). This section governs reading a sign-off that a rule requires beyond
+that check.
+
 The keeper is a role: whoever is responsible for the project, a person or an agent. A keeper
 sign-off — the ONLY thing that satisfies a rule requiring one — is valid ONLY when the comment
 is posted by a GitHub account in this project's keeper set. The set is CONFIGURED for this run
