@@ -12,8 +12,9 @@ this head. Never judge one again, and never BLOCK on one:
 - **L1:** every required section and line is present: `- Gate:`, `- Changed path ran live:`,
   `- Change class:`, the breaking-change line under a `!` subject, and `- Cold read:` when the
   diff changes Markdown. The description opens as a HOP `PR` message. Its trailer block has
-  every field, in order, with `Assisted-by:` derived from them, after HOP's notice line. Each
-  `## Filed issues` entry is a readable issue with exactly one label on each axis.
+  every required field, each well-formed, with `Assisted-by:` derived from `Harness:` and
+  `Model:`, after HOP's notice line. Each `## Filed issues` entry is a readable issue with exactly
+  one label on each axis.
 - **L3:** the issue has a valid `PLAN` and the author's `CLAIM` or share. Each dependency the
   `PLAN` names has the author's `ASK` on both threads. The tier is neither one that never
   ships, nor `documentation reviewed` beside a non-documentation file.

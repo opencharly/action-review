@@ -95,8 +95,9 @@ this head. Never judge one again, and never BLOCK on one:
 - **L1:** every required section and line is present: `- Gate:`, `- Changed path ran live:`,
   `- Change class:`, the breaking-change line under a `!` subject, and `- Cold read:` when the
   diff changes Markdown. The description opens as a HOP `PR` message. Its trailer block has
-  every field, in order, with `Assisted-by:` derived from them, after HOP's notice line. Each
-  `## Filed issues` entry is a readable issue with exactly one label on each axis.
+  every required field, each well-formed, with `Assisted-by:` derived from `Harness:` and
+  `Model:`, after HOP's notice line. Each `## Filed issues` entry is a readable issue with exactly
+  one label on each axis.
 - **L3:** the issue has a valid `PLAN` and the author's `CLAIM` or share. Each dependency the
   `PLAN` names has the author's `ASK` on both threads. The tier is neither one that never
   ships, nor `documentation reviewed` beside a non-documentation file.
@@ -175,6 +176,9 @@ instead of HOW it holds, or a promise of future work ("will test") BLOCKS. Requi
   `### Plan conformance` (see C3).
 - **`## Change classification`** names the change class (`- Change class:`), and for a
   cross-repo change the landing order.
+- **The trailer block's order.** Its fields come in HOP's order: `From:`, `Harness:`, `Session:`,
+  `Parent:` (a sub-agent only), `Model:`, `Confidence:`, and `Assisted-by:` last. Another order
+  BLOCKS; the fields themselves are decided before you.
 - **`## Filed issues`** whenever C1 filed or updated an issue for a non-blocking finding:
   each entry has a one-line description, and each of its three labels (`category:`, `type:`,
   `basis:`) fits that value's test (the rulebook's "Issue labels"). A value that does not fit
@@ -194,7 +198,7 @@ hook/workflow vs cross-repo) and confirm the evidence matches that gate:
   touched path proves nothing) is a BLOCK — name the missing/incorrect beds.
 
 L3 — Attribution tier vs proof. The claimed tier — the `Confidence:` field of the description's
-trailer block (L1) — is JUSTIFIED by the pasted proof, never inflated — YOU set the ceiling independently, do not inherit the
+trailer block — is JUSTIFIED by the pasted proof, never inflated — YOU set the ceiling independently, do not inherit the
 author's wording.
 - `fully tested and validated` requires the cutover's NEW/CHANGED code paths to have
   EXECUTED against the fresh rebuild (a change whose changed branch never ran live is at
@@ -222,10 +226,9 @@ _Check `COORD` — part of L3._
   Judge each message by that table: `To:` and `Head:` are absent where it gives none.
 - When the body or thread shows this PR blocks another open item, or is blocked by one, an
   `ASK` `To:` the other item's owner must exist on both threads.
-- EVERY agent-authored description ends with HOP's trailer block (L1), and every agent
-  message's footer carries `Harness:`, `Session:`, `Model:` and `Confidence:` (and `Parent:`
-  for a sub-agent): they trace the PR to the session that made it. The description's trailer
-  block is decided before you ("Decided before you").
+- EVERY agent-authored description ends with HOP's trailer block ("Decided before you"), and
+  every agent message's footer carries `Harness:`, `Session:`, `Model:` and `Confidence:` (and `Parent:`
+  for a sub-agent): they trace the PR to the session that made it.
 - A successor PR names its predecessor.
 The verbs themselves stay coordination metadata, never findings (see "Agent identity &
 coordination" below). What this check verifies is that the required ones are present.
