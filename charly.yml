@@ -16,9 +16,8 @@ default:
 # name but AI_REVIEW_PROMPT is an org VARIABLE (AI_REVIEW_API_KEY is a SECRET; the
 # prompt is this repo's rulebook file), and the workflow forwards
 # each one to the runner as an environment variable. A SET org variable governs the
-# run — measured on this gate's own live run: `reasoning_effort="medium"` (the org
-# value) took effect while this contract declares `high`, and `attempt_timeout=18m0s`
-# (the org's 1080 s) while this contract declares 900 s. This is the ONE live committed copy
+# run, whatever this contract declares, so each value below is kept equal to the org's
+# (`gh variable list --org opencharly`). This is the ONE live committed copy
 # of the contract: the opencharly/.github charly.yml duplicate, which no runner reads and which
 # has drifted, is deleted by opencharly/.github#181 (#165); the engine ships only a GENERIC
 # 2857-byte rulebook default in its binary, which AI_REVIEW_PROMPT replaces. There is
@@ -46,7 +45,7 @@ review-contract:
       AI_REVIEW_PROVIDER: anthropic
       AI_REVIEW_MODEL: claude-sonnet-5-5
       AI_REVIEW_BASE_URL: https://api.anthropic.com/v1/
-      AI_REVIEW_REASONING_EFFORT: high
+      AI_REVIEW_REASONING_EFFORT: low
       AI_REVIEW_MAX_TOKENS: "128000"
       AI_REVIEW_STREAM_IDLE_TIMEOUT: "180"
       AI_REVIEW_ATTEMPT_TIMEOUT: "900"

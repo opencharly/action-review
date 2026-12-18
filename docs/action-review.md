@@ -41,7 +41,7 @@ Anthropic and Ollama Cloud endpoints do.
 
 | Backend | `AI_REVIEW_PROVIDER` | `AI_REVIEW_BASE_URL` | `AI_REVIEW_MODEL` | Notes |
 |---|---|---|---|---|
-| Anthropic (default) | `anthropic` | `https://api.anthropic.com/v1/` | `claude-sonnet-5-5` | set `AI_REVIEW_MAX_TOKENS` to at most `128000` and `AI_REVIEW_TEMPERATURE` to `1.0`; leave `AI_REVIEW_TOP_P` and both penalties unset |
+| Anthropic (default) | `anthropic` | `https://api.anthropic.com/v1/` | `claude-sonnet-5-5` | set `AI_REVIEW_MAX_TOKENS` to at most `128000` and `AI_REVIEW_TEMPERATURE` to `1.0`; leave `AI_REVIEW_TOP_P`, `AI_REVIEW_FREQUENCY_PENALTY` and `AI_REVIEW_PRESENCE_PENALTY` unset; `AI_REVIEW_REASONING_EFFORT` is accepted at any value and has no effect on this endpoint, so the org holds `low` |
 | Ollama Cloud | `ollama-cloud` | `https://ollama.com/v1` | `deepseek-v4.1-flash:1214-cloud` | set `AI_REVIEW_MAX_TOKENS` `393216`, `AI_REVIEW_TEMPERATURE` `1.0`, `AI_REVIEW_TOP_P` `0.95`, `AI_REVIEW_FREQUENCY_PENALTY` `0.5` and `AI_REVIEW_PRESENCE_PENALTY` `1.0` |
 | Local Ollama | `ollama` | `http://localhost:11434/v1` | the local model name | no secret needed; set only the request parameters that model wants |
 
