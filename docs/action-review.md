@@ -35,7 +35,8 @@ chat-completions protocol with Bearer auth, so any endpoint that does serves the
 engine has no defaults: it sends a request parameter (temperature, `top_p`, penalties, reasoning
 effort, token caps) only when its variable is set, so a row below lists exactly the variables
 that backend needs, and a variable it does not list stays unset. Only `AI_REVIEW_MODEL`,
-`AI_REVIEW_BASE_URL` and `AI_REVIEW_PROMPT` are required; the API key is optional.
+`AI_REVIEW_BASE_URL` and `AI_REVIEW_PROMPT` are required. The engine itself needs no API key; the
+Anthropic and Ollama Cloud endpoints do.
 
 | Backend | `AI_REVIEW_PROVIDER` | `AI_REVIEW_BASE_URL` | `AI_REVIEW_MODEL` | Notes |
 |---|---|---|---|---|
@@ -43,9 +44,23 @@ that backend needs, and a variable it does not list stays unset. Only `AI_REVIEW
 | Ollama Cloud | `ollama-cloud` | `https://ollama.com/v1` | `deepseek-v4.1-flash:1214-cloud` | set `AI_REVIEW_MAX_TOKENS` `393216`, `AI_REVIEW_TEMPERATURE` `1.0`, `AI_REVIEW_TOP_P` `0.95`, `AI_REVIEW_FREQUENCY_PENALTY` `0.5` and `AI_REVIEW_PRESENCE_PENALTY` `1.0` |
 | Local Ollama | `ollama` | `http://localhost:11434/v1` | the local model name | no secret needed; set only the request parameters that model wants |
 
-A swap is `gh secret set AI_REVIEW_API_KEY --org opencharly --visibility all` (the value on
-stdin) and three `gh variable set … --org opencharly`, plus the row's notes; the next run
-uses it.
+A swap is four steps, and the next run uses the result:
+
+1. Set the secret from stdin: `gh secret set AI_REVIEW_API_KEY --org opencharly --visibility all`.
+   Anthropic and Ollama Cloud need a key; a local Ollama needs none.
+2. Set every variable the new row lists, `AI_REVIEW_PROVIDER`, `AI_REVIEW_BASE_URL` and
+   `AI_REVIEW_MODEL` first and then the row's request parameters:
+   `gh variable set <NAME> --org opencharly --visibility all --body <value>`.
+3. Delete every request-parameter variable the new row does not list, so it stays unset:
+   `gh variable delete <NAME> --org opencharly`. Moving from Ollama Cloud to Anthropic deletes
+   `AI_REVIEW_TOP_P`, `AI_REVIEW_FREQUENCY_PENALTY` and `AI_REVIEW_PRESENCE_PENALTY` and lowers
+   `AI_REVIEW_MAX_TOKENS` to at most `128000`.
+4. A variable of the same name set on a repository overrides the org value for that repository,
+   so remove or update it there too.
+
+`AI_REVIEW_PROMPT` is not an org variable: the gate loads the rulebook from this repository's
+`rulebook/rulebook.md` and passes its text. The Anthropic row is the one the contract's `var:`
+block in `charly.yml` declares.
 
 ## Self-hosted variant (optional)
 
