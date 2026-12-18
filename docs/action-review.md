@@ -19,8 +19,9 @@ verdict on every head, and it was deleted as the duplication it was
 ## Environment (`ai-review`)
 
 Vars: AI_REVIEW_PROVIDER, AI_REVIEW_MODEL, AI_REVIEW_BASE_URL,
-CHARLY_VERSION (a repo-scoped EMERGENCY engine pin; empty, the normal state, means the
-latest charly release), REVIEW_CONFIG_REF (the ref of this repo the gate checks out, default
+CHARLY_VERSION (a repo-scoped EMERGENCY pin of the review engine; empty, the normal state,
+means the latest charly release), CONFIG_CHARLY_VERSION (the same kind of pin for the
+`charly box validate` job alone), REVIEW_CONFIG_REF (the ref of this repo the gate checks out, default
 `main`), REVIEW_RUNNER_LABEL (self-hosted opt-in), and the review-behaviour and
 generation-bound knobs the engine reads. The rulebook is not a variable: the gate loads
 `rulebook/rulebook.md` from its checkout as the engine's AI_REVIEW_PROMPT.
