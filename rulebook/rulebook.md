@@ -161,21 +161,21 @@ supplied as a reference: `## Issue`, `## Changes`, `## Verification`) with this 
 sections after `## Verification`, and SUPPLIES what each section asks for. You judge it as text:
 its evidence is the output it pastes. A section left blank, a rule answered with a bare tick
 instead of HOW it holds, or a promise of future work ("will test") BLOCKS. Require ALL of:
-- **`## Issue`** names the issue the pull request implements: `Closes <issue>`, or
+- **`## Issue`** uses the right keyword: `Closes <issue>` for the leg that resolves it, and
   `Implements <issue>` for one share of a `PLAN` that spans several pull requests. That issue's
   thread — its `RCA`, `SPIKE`, `PLAN` and `CLAIM` — is supplied to you with the description.
 - **`## Changes`** accounts for every file and behaviour in the diff; a diff item it does not
   account for BLOCKS. Under a Conventional Commits `!` subject it carries a
   `- Breaking change:` line saying what breaks for a consumer and how a consumer recovers; an
   empty value or a bare `none` BLOCKS.
-- **`## Verification`** names the change-class gate (`- Gate:`), says whether the CHANGED code
-  path ran live (`- Changed path ran live:`), and pastes the commands with their output — never a
-  promise. The spike round is on the issue's thread (see C2), not repeated here.
+- **`## Verification`**: its `- Gate:` line names the gate the change class requires, its
+  `- Changed path ran live:` line is true of the CHANGED code path, and it pastes the commands with
+  their output — never a promise. The lines' presence is decided before you. The spike round is on the issue's thread (see C2), not repeated here.
 - **`## Rulebook compliance`** answers EVERY rule C0–C12 with a one-line HOW, or
   `N/A — <reason>` where the change class genuinely excludes it, followed by its
   `### Plan conformance` (see C3).
-- **`## Change classification`** names the change class (`- Change class:`), and for a
-  cross-repo change the landing order.
+- **`## Change classification`**: its `- Change class:` names the diff's real class, and a
+  cross-repo change gives the landing order.
 - **The trailer block's order.** Its fields come in HOP's order: `From:`, `Harness:`, `Session:`,
   `Parent:` (a sub-agent only), `Model:`, `Confidence:`, and `Assisted-by:` last. Another order
   BLOCKS; the fields themselves are decided before you.
@@ -202,9 +202,6 @@ author's wording.
 - `fully tested and validated` requires the cutover's NEW/CHANGED code paths to have
   EXECUTED against the fresh rebuild (a change whose changed branch never ran live is at
   most `analysed on a live system`).
-- `documentation reviewed` is legal ONLY when the whole diff is documentation
-  (`*.md`/comment-only/all-doc submodule bump) — forbidden if code or config also changed.
-- `syntax check only` / `theoretical suggestion` must NOT ship — block if claimed.
 - Cross-check the harness, provider, and full model name against the authoring runtime
   evidence in the body; a guessed or config-read name is a defect.
 - **The one registered disclosure** (the rulebook's "Charly's profile"): `Harness: ChatGPT Dot`
@@ -223,8 +220,9 @@ _Check `COORD` — part of L3._
   `## PASS`, `## BLOCK`, `## ASK`, `## ANSWER`), a blank line, the header (`From:`, then `To:`
   and `Head:` only where section 2's table gives them to that verb), the body, and the footer.
   Judge each message by that table: `To:` and `Head:` are absent where it gives none.
-- When the body or thread shows this PR blocks another open item, or is blocked by one, an
-  `ASK` `To:` the other item's owner must exist on both threads.
+- When the body or thread shows this PR blocks another open item, or is blocked by one, and the
+  `PLAN` does not name that dependency, an `ASK` `To:` the other item's owner must exist on both
+  threads. A dependency the `PLAN` names is decided before you.
 - EVERY agent-authored description ends with HOP's trailer block ("Decided before you"), and
   every agent message's footer carries `Harness:`, `Session:`, `Model:` and `Confidence:` (and `Parent:`
   for a sub-agent): they trace the PR to the session that made it.
