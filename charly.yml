@@ -43,17 +43,16 @@ review-contract:
     candy:
       - '@github.com/opencharly/plugin-review/candy/plugin-review:v2026.270.1323'
     var:
-      AI_REVIEW_PROVIDER: ollama-cloud
-      AI_REVIEW_MODEL: deepseek-v4.1-flash
-      AI_REVIEW_BASE_URL: https://ollama.com/v1
+      AI_REVIEW_PROVIDER: anthropic
+      AI_REVIEW_MODEL: claude-sonnet-5-5
+      AI_REVIEW_BASE_URL: https://api.anthropic.com/v1/
       AI_REVIEW_REASONING_EFFORT: high
-      AI_REVIEW_MAX_TOKENS: "262144"
+      AI_REVIEW_MAX_TOKENS: "128000"
       AI_REVIEW_STREAM_IDLE_TIMEOUT: "180"
       AI_REVIEW_ATTEMPT_TIMEOUT: "900"
       AI_REVIEW_CONTEXT_TOKENS: "1048576"
       AI_REVIEW_CONTEXT_MARGIN: "16384"
       AI_REVIEW_TEMPERATURE: "1.0"
-      AI_REVIEW_TOP_P: "0.95"
       AI_REVIEW_FREQUENCY_PENALTY: "0.5"
       AI_REVIEW_PRESENCE_PENALTY: "1.0"
       AI_REVIEW_POST_COMMENT: "true"
