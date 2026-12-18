@@ -26,6 +26,22 @@ generation-bound knobs the engine reads. The rulebook is not a variable: the gat
 `rulebook/rulebook.md` from its checkout as the engine's AI_REVIEW_PROMPT.
 Secrets: AI_REVIEW_API_KEY. Automatic: GITHUB_TOKEN, PR_NUMBER.
 
+### Swapping the model backend
+
+The backend is exactly four org settings and no code names a provider: the variables
+`AI_REVIEW_PROVIDER` (a label, also used for attribution), `AI_REVIEW_BASE_URL` and
+`AI_REVIEW_MODEL`, and the secret `AI_REVIEW_API_KEY`. The engine speaks one OpenAI-compatible
+chat-completions protocol with Bearer auth, so any endpoint that does serves the gate.
+
+| Backend | `AI_REVIEW_PROVIDER` | `AI_REVIEW_BASE_URL` | `AI_REVIEW_MODEL` | Notes |
+|---|---|---|---|---|
+| Anthropic (default) | `anthropic` | `https://api.anthropic.com/v1/` | `claude-sonnet-5-5` | `AI_REVIEW_MAX_TOKENS` at most `128000`; leave `AI_REVIEW_TOP_P` unset (the endpoint answers 400 to it) |
+| Ollama Cloud | `ollama-cloud` | `https://ollama.com/v1` | `deepseek-v4.1-flash:1214-cloud` | `AI_REVIEW_MAX_TOKENS` up to `393216`; `AI_REVIEW_TOP_P` `0.95` is accepted |
+
+A swap is `gh secret set AI_REVIEW_API_KEY --org opencharly --visibility all` (the value on
+stdin) and three `gh variable set … --org opencharly`, plus the row's notes; the next run
+uses it.
+
 ## Self-hosted variant (optional)
 
 ```bash
