@@ -45,6 +45,10 @@ Anthropic and Ollama Cloud endpoints do.
 | Ollama Cloud | `ollama-cloud` | `https://ollama.com/v1` | `deepseek-v4.1-flash:1214-cloud` | set `AI_REVIEW_MAX_TOKENS` `393216`, `AI_REVIEW_TEMPERATURE` `1.0`, `AI_REVIEW_TOP_P` `0.95`, `AI_REVIEW_FREQUENCY_PENALTY` `0.5` and `AI_REVIEW_PRESENCE_PENALTY` `1.0` |
 | Local Ollama | `ollama` | `http://localhost:11434/v1` | the local model name | no secret needed; set only the request parameters that model wants |
 
+The minimum for a local Ollama is the three required variables: `AI_REVIEW_MODEL`,
+`AI_REVIEW_BASE_URL` and `AI_REVIEW_PROMPT` (the rulebook text). `AI_REVIEW_PROVIDER` is only a
+label for attribution, and no secret is needed.
+
 A swap is four steps, and the next run uses the result:
 
 1. Set the secret from stdin: `gh secret set AI_REVIEW_API_KEY --org opencharly --visibility all`.
