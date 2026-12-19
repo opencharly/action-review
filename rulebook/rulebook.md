@@ -181,7 +181,7 @@ instead of HOW it holds, or a promise of future work ("will test") BLOCKS. Requi
   BLOCKS; the fields themselves are decided before you.
 - **`## Filed issues`** whenever C1 filed or updated an issue for a non-blocking finding:
   each entry has a one-line description, and each of its three labels (`category:`, `type:`,
-  `basis:`) fits that value's test (the rulebook's "Issue labels"). A value that does not fit
+  `basis:`) fits that value's test (the rulebook's "Issue labels and hives"). A value that does not fit
   BLOCKS. A text the tree contradicts is filed `category:experience`, `type:fix`,
   `basis:outdated`; the org rulebook's own text is `category:governance`.
 
@@ -204,13 +204,13 @@ author's wording.
   most `analysed on a live system`).
 - Cross-check the harness, provider, and full model name against the authoring runtime
   evidence in the body; a guessed or config-read name is a defect.
-- **The one registered disclosure** (the rulebook's "Charly's profile"): `Harness: ChatGPT Dot`
+- **The one registered disclosure** (the register in the rulebook's "HOP" rule): `Harness: ChatGPT Dot`
   with `Model: OpenAI (model not disclosed)` is accepted when the author model is not exposed,
   and only that pair. The same `Model:` on another harness BLOCKS, as does a model name guessed
   for the registered harness when the body shows none exposed, or a record that drops the
   `Model:` line. An exposed author model must be recorded exactly.
 
-## Coordination duties (the rulebook's "Claim and coordinate", or its "HOP")
+## Coordination duties (the rulebook's "HOP" rule)
 
 _Check `COORD` — part of L3._
 
