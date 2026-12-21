@@ -41,8 +41,8 @@ Anthropic and Ollama Cloud endpoints do.
 
 | Backend | `AI_REVIEW_PROVIDER` | `AI_REVIEW_BASE_URL` | `AI_REVIEW_MODEL` | Notes |
 |---|---|---|---|---|
-| Anthropic (default) | `anthropic` | `https://api.anthropic.com/v1/` | `claude-sonnet-5-5` | set `AI_REVIEW_MAX_TOKENS` to at most `128000` and `AI_REVIEW_TEMPERATURE` to `1.0`; leave `AI_REVIEW_TOP_P`, `AI_REVIEW_FREQUENCY_PENALTY` and `AI_REVIEW_PRESENCE_PENALTY` unset; `AI_REVIEW_REASONING_EFFORT` is accepted at any value and has no effect on this endpoint, so the org holds `low` |
-| Ollama Cloud | `ollama-cloud` | `https://ollama.com/v1` | `deepseek-v4.1-flash:1214-cloud` | set `AI_REVIEW_MAX_TOKENS` `393216`, `AI_REVIEW_TEMPERATURE` `1.0`, `AI_REVIEW_TOP_P` `0.95`, `AI_REVIEW_FREQUENCY_PENALTY` `0.5` and `AI_REVIEW_PRESENCE_PENALTY` `1.0` |
+| Anthropic | `anthropic` | `https://api.anthropic.com/v1/` | `claude-sonnet-5-5` | set `AI_REVIEW_MAX_TOKENS` to at most `128000` and `AI_REVIEW_TEMPERATURE` to `1.0`; leave `AI_REVIEW_TOP_P`, `AI_REVIEW_FREQUENCY_PENALTY` and `AI_REVIEW_PRESENCE_PENALTY` unset; `AI_REVIEW_REASONING_EFFORT` is accepted at any value and has no effect on this endpoint, so the org holds `low` |
+| Ollama Cloud (default) | `ollama-cloud` | `https://ollama.com/v1` | `deepseek-v4.1-flash` | set `AI_REVIEW_MAX_TOKENS` `393216`, `AI_REVIEW_TEMPERATURE` `1.0`, `AI_REVIEW_TOP_P` `0.95`, `AI_REVIEW_FREQUENCY_PENALTY` `0.5` and `AI_REVIEW_PRESENCE_PENALTY` `1.0`; the org holds `AI_REVIEW_REASONING_EFFORT` `low` |
 | Local Ollama | `ollama` | `http://localhost:11434/v1` | the local model name | no secret needed; set only the request parameters that model wants |
 
 The minimum for a local Ollama is the three required variables: `AI_REVIEW_MODEL`,
@@ -64,7 +64,7 @@ A swap is four steps, and the next run uses the result:
    so remove or update it there too.
 
 `AI_REVIEW_PROMPT` is not an org variable: the gate loads the rulebook from this repository's
-`rulebook/rulebook.md` and passes its text. The Anthropic row is the one the contract's `var:`
+`rulebook/rulebook.md` and passes its text. The Ollama Cloud row is the one the contract's `var:`
 block in `charly.yml` declares.
 
 ## Self-hosted variant (optional)
