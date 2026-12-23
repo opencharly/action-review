@@ -25,8 +25,9 @@ this head. Never judge one again, and never BLOCK on one:
   is a row of `DESIGN.md` on `main`, and each quoted fragment is in that row. No diff edits the
   design beside code.
 - **C8:** a pasted `--stat`, `--numstat` or `--shortstat` equals the diff.
-- **C12:** a guarded change carries the keeper's sign-off on this head, posted by an account in
-  the keeper set.
+- **C12:** a change to a path on `pr-check`'s list carries the keeper's sign-off on this head, posted
+  by an account in the keeper set. The list is short, and it does not hold every gate: the sign-off
+  of S4 is yours to judge.
 
 Judge everything else: whether each section's CONTENT is true and complete, and whether the
 diff and its proof meet each rule.

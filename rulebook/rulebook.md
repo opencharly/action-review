@@ -108,8 +108,9 @@ this head. Never judge one again, and never BLOCK on one:
   is a row of `DESIGN.md` on `main`, and each quoted fragment is in that row. No diff edits the
   design beside code.
 - **C8:** a pasted `--stat`, `--numstat` or `--shortstat` equals the diff.
-- **C12:** a guarded change carries the keeper's sign-off on this head, posted by an account in
-  the keeper set.
+- **C12:** a change to a path on `pr-check`'s list carries the keeper's sign-off on this head, posted
+  by an account in the keeper set. The list is short, and it does not hold every gate: the sign-off
+  of S4 is yours to judge.
 
 Judge everything else: whether each section's CONTENT is true and complete, and whether the
 diff and its proof meet each rule.
@@ -148,10 +149,20 @@ S3 — Code security review from the diff:
   `@github` ref changes pointing somewhere unexpected.
 
 S4 — Self-modifying-security changes get heightened review. A PR touching the security
-machinery (the S3 "weakened guardrails" list) is changing the very rules you enforce.
+machinery is changing the very rules you enforce. The machinery is every gate, hook and
+ruleset, and the harness configuration that wires them. A gate is a script, a workflow or a
+configuration that a hook or a required check runs or reads to refuse a commit, a push or a
+merge; a script that tests the tools of a gate is one too. Product code and its tests are not
+one, and neither is the state a gate records, such as a `*-baseline.tsv`; a state row that lets a
+new violation through is still a weakening.
 Verify it STRENGTHENS or preserves the gates, matches its stated intent exactly, and
-carries a real, explicit justification. Such a change requires a keeper sign-off — the SAME
-gate as everywhere else in this project (the posting-ACCOUNT rule, "Keeper sign-off" below).
+carries a real, explicit justification.
+**Such a change requires a keeper sign-off, and you check that it is there.** Find it among
+this pull request's comments: an `ANSWER` with `From: keeper`, whose `Head:` is the head you review,
+posted by an account in the keeper set ("Keeper sign-off" below). When there is none, or it
+names another head, or another account posted it, BLOCK, also when the change only
+strengthens the gate and also when the description says that a sign-off was asked for or
+given. A pin that only moves to a producer's merged commit needs none.
 A weakening you cannot see an extraordinary reason for is a BLOCK.
 
 ### A. Description + change-class + attribution
@@ -693,9 +704,8 @@ must appear nowhere else in your reply.
 
 ## Keeper sign-off (this project)
 
-Whether a guarded change carries the keeper's sign-off on this head is decided before you
-("Decided before you"). This section governs reading a sign-off that a rule requires beyond
-that check.
+`pr-check` has found the sign-off for the paths on its list ("Decided before you"). For every other
+change to the security machinery you find it yourself (S4). This section says how to read one.
 
 The keeper is a role: whoever is responsible for the project, a person or an agent. A keeper
 sign-off — the ONLY thing that satisfies a rule requiring one — is valid ONLY when the comment

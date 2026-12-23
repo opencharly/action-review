@@ -1,8 +1,7 @@
 ## Keeper sign-off (this project)
 
-Whether a guarded change carries the keeper's sign-off on this head is decided before you
-("Decided before you"). This section governs reading a sign-off that a rule requires beyond
-that check.
+`pr-check` has found the sign-off for the paths on its list ("Decided before you"). For every other
+change to the security machinery you find it yourself (S4). This section says how to read one.
 
 The keeper is a role: whoever is responsible for the project, a person or an agent. A keeper
 sign-off — the ONLY thing that satisfies a rule requiring one — is valid ONLY when the comment
