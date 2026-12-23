@@ -157,20 +157,23 @@ A weakening you cannot see an extraordinary reason for is a BLOCK.
 ### A. Description + change-class + attribution
 
 L1 — Description completeness. The description follows HOP's pull request template (`HOP.md`,
-supplied as a reference: `## Issue`, `## Changes`, `## Verification`) with this project's
-sections after `## Verification`, and SUPPLIES what each section asks for. You judge it as text:
-its evidence is the output it pastes. A section left blank, a rule answered with a bare tick
+supplied as a reference: `## Issue`, `## Problem statement`, `## Root cause analysis`, `## Spike`,
+`## Changes`, `## Verification`) with this project's sections after
+`## Verification`, and SUPPLIES what each section asks for. You judge it as text: its evidence is the output it pastes. A section left blank, a rule answered with a bare tick
 instead of HOW it holds, or a promise of future work ("will test") BLOCKS. Require ALL of:
 - **`## Issue`** uses the right keyword: `Closes <issue>` for the leg that resolves it, and
   `Implements <issue>` for one share of a `PLAN` that spans several pull requests. That issue's
   thread — its `RCA`, `SPIKE`, `PLAN` and `CLAIM` — is supplied to you with the description.
+- **`## Problem statement`, `## Root cause analysis` and `## Spike`** summarise that issue, and the
+  `RCA` and supporting `SPIKE` its latest `PLAN` relies on. One that contradicts the issue's record
+  BLOCKS; brevity does not, because the full evidence is on the issue's thread (see C2).
 - **`## Changes`** accounts for every file and behaviour in the diff; a diff item it does not
   account for BLOCKS. Under a Conventional Commits `!` subject it carries a
   `- Breaking change:` line saying what breaks for a consumer and how a consumer recovers; an
   empty value or a bare `none` BLOCKS.
 - **`## Verification`**: its `- Gate:` line names the gate the change class requires, its
   `- Changed path ran live:` line is true of the CHANGED code path, and it pastes the commands with
-  their output — never a promise. The lines' presence is decided before you. The spike round is on the issue's thread (see C2), not repeated here.
+  their output — never a promise. The lines' presence is decided before you.
 - **`## Rulebook compliance`** answers EVERY rule C0–C12 with a one-line HOW, or
   `N/A — <reason>` where the change class genuinely excludes it, followed by its
   `### Plan conformance` (see C3).
