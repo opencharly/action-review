@@ -1,9 +1,8 @@
 # action-review
 
-This repository is retired ([opencharly/opencharly#2386](https://github.com/opencharly/opencharly/issues/2386)). Nothing reads it.
+**RETIRED** by [opencharly/opencharly#2386](https://github.com/opencharly/opencharly/issues/2386). Nothing reads this repository.
 
-It held the rulebook of OpenCharly's pull request review. The review judges by the rules that authors
-work by, and they live in the umbrella, [`opencharly/opencharly`](https://github.com/opencharly/opencharly):
+OpenCharly's pull request review judges by the rules that authors work by. They live in the umbrella, [`opencharly/opencharly`](https://github.com/opencharly/opencharly):
 
 | You want | Read |
 |---|---|
