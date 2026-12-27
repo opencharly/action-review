@@ -1,21 +1,18 @@
 # action-review
 
-The GitHub Actions config for OpenCharly's AI PR-review gate, built on charly +
-the [plugin-review](https://github.com/opencharly/plugin-review) plugin only.
+This repository is retired ([opencharly/opencharly#2386](https://github.com/opencharly/opencharly/issues/2386)). Nothing reads it.
 
-- **Standard GitHub runner by default** (`runs-on: ${{ vars.REVIEW_RUNNER_LABEL || 'ubuntu-latest' }}`);
-  the bootstrap step downloads `charly-linux-amd64` + `charly-plugins-linux-amd64.tar.gz`
-  from the pinned `opencharly/charly` release (the same assets the distro package repos
-  consume) and resolves the welded `charly review` word — no image, no Go, no project fetch.
-- **Self-hosted opt-in** via one variable; the `enabled: false` `review-runner` image
-  definition ships in `charly.yml`.
-- **Everything configured in `charly.yml`** (env/secret contract, defaults, image);
-  secrets only ever exist as GitHub secrets → env vars on the runner.
-- **One rulebook, one source**: the rulebook is `rulebook/rulebook.md`, generated from
-  the ordered sources in `rulebook/sources.txt` and gated by `--check`; the org gate loads it
-  from its checkout of this repo, so the merged rulebook is the one in force. There is no plan
-  file and no separate prompt file — retuning a review is a rulebook or variable change, never
-  a workflow edit.
+It held the rulebook of OpenCharly's pull request review. The review judges by the rules that authors
+work by, and they live in the umbrella, [`opencharly/opencharly`](https://github.com/opencharly/opencharly):
 
-See `docs/action-review.md` for the env/secret table, deploy, and cutover notes.
-- smoke: validated by the new gate (2026-09-08)
+| You want | Read |
+|---|---|
+| the rules, and what each id in a finding means | [`AGENTS.md`](https://github.com/opencharly/opencharly/blob/main/AGENTS.md), "What the validator checks" |
+| the instructions the reviewing model gets | [`scripts/gh/validator/prompt.md`](https://github.com/opencharly/opencharly/blob/main/scripts/gh/validator/prompt.md) |
+| how a rule is changed, and from when it counts | [`org-gate.md`](https://github.com/opencharly/opencharly/blob/main/.agents/skills/repo-setup/references/org-gate.md#changing-what-the-validator-enforces), "Changing what the validator enforces" |
+| whose approval the change needs | [`AGENTS.md`](https://github.com/opencharly/opencharly/blob/main/AGENTS.md), C12, "The guarded surfaces" |
+| the workflow that runs the review | [`pr-validator.yml`](https://github.com/opencharly/.github/blob/main/.github/workflows/pr-validator.yml) in `opencharly/.github` |
+| the review engine and its settings | [`opencharly/plugin-review`](https://github.com/opencharly/plugin-review) |
+
+File an issue in the repository that holds what is wrong: the rules and the model's instructions in
+`opencharly/opencharly`, the workflow in `opencharly/.github`, the engine in `opencharly/plugin-review`.
